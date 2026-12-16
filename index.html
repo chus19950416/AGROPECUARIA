@@ -12,8 +12,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Chart.js -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <style>
     *, *::before, *::after {
@@ -62,7 +60,7 @@
     }
   </style>
 </head>
-<body class="bg-stone-100 text-stone-800 antialiased">
+<body class="bg-[#f5f5f4] text-stone-800 antialiased">
 
   <!-- CONTENEDOR PRINCIPAL -->
   <div class="min-h-screen flex flex-col lg:flex-row w-full overflow-x-hidden">
@@ -70,92 +68,102 @@
     <!-- OVERLAY MÓVIL -->
     <div id="mobileOverlay" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-stone-950/60 z-30 hidden lg:hidden backdrop-blur-xs"></div>
 
-    <!-- SIDEBAR IZQUIERDO -->
-    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-emerald-950 text-stone-100 flex-shrink-0 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shadow-xl">
+    <!-- SIDEBAR IZQUIERDO (PALETA ORIGINAL VERDE AGRÍCOLA #166534 + ACENTO ÁMBAR) -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-[#166534] text-stone-100 flex-shrink-0 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shadow-xl border-r border-[#14532d]">
       <div class="overflow-y-auto">
         <!-- Encabezado Marca -->
-        <div class="p-5 border-b border-emerald-900 flex items-center justify-between gap-2">
+        <div class="p-5 border-b border-[#14532d] flex items-center justify-between gap-2">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-amber-500 text-emerald-950 font-black flex items-center justify-center shadow flex-shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-[#d97706] text-white font-black flex items-center justify-center shadow-md flex-shrink-0">
               <i data-lucide="sprout" class="w-6 h-6"></i>
             </div>
             <div class="min-w-0">
               <h1 id="brandTitleSidebar" class="font-extrabold text-sm leading-tight text-white truncate">Agrocomercial del Valle</h1>
-              <p class="text-[11px] text-emerald-300 truncate">agrovalle • CRM & POS</p>
+              <p class="text-[11px] text-amber-300 font-semibold truncate">agrovalle • CRM & POS</p>
             </div>
           </div>
-          <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-emerald-200 hover:bg-emerald-900">
+          <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-stone-100 hover:bg-[#14532d]">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
 
         <!-- Menú de Navegación -->
         <nav class="p-3 space-y-1">
-          <p class="px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400">Operación Diaria</p>
+          <p class="px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-stone-200/80">Operación Diaria</p>
 
-          <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-800 text-white shadow-xs">
-            <i data-lucide="layout-dashboard" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
-            <span class="truncate">Dashboard General</span>
-          </button>
-
-          <button onclick="navigate('pos')" data-nav="pos" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-900/70">
-            <i data-lucide="receipt" class="w-4 h-4 text-emerald-300 flex-shrink-0"></i>
-            <span class="truncate">Facturación / POS</span>
-          </button>
-
-          <button onclick="navigate('inventario')" data-nav="inventario" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-900/70">
+          <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-[#14532d] text-white border-l-4 border-[#f59e0b] shadow-xs">
             <div class="flex items-center gap-3 min-w-0">
-              <i data-lucide="package" class="w-4 h-4 text-emerald-300 flex-shrink-0"></i>
+              <i data-lucide="layout-dashboard" class="w-4 h-4 text-[#f59e0b] flex-shrink-0"></i>
+              <span class="truncate">Dashboard General</span>
+            </div>
+          </button>
+
+          <button onclick="navigate('pos')" data-nav="pos" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-stone-100 hover:bg-[#14532d]">
+            <div class="flex items-center gap-3 min-w-0">
+              <i data-lucide="receipt" class="w-4 h-4 text-stone-200 flex-shrink-0"></i>
+              <span class="truncate">Facturación / POS</span>
+            </div>
+          </button>
+
+          <button onclick="navigate('inventario')" data-nav="inventario" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-stone-100 hover:bg-[#14532d]">
+            <div class="flex items-center gap-3 min-w-0">
+              <i data-lucide="package" class="w-4 h-4 text-stone-200 flex-shrink-0"></i>
               <span class="truncate">Inventario y Rotación</span>
             </div>
-            <span id="navAlertCount" class="hidden px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-amber-500 text-emerald-950">0</span>
+            <span id="navAlertCount" class="hidden px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-[#d97706] text-white">0</span>
           </button>
 
-          <button onclick="navigate('caja')" data-nav="caja" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-900/70">
+          <button onclick="navigate('caja')" data-nav="caja" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-stone-100 hover:bg-[#14532d]">
             <div class="flex items-center gap-3 min-w-0">
-              <i data-lucide="calculator" class="w-4 h-4 text-emerald-300 flex-shrink-0"></i>
+              <i data-lucide="calculator" class="w-4 h-4 text-stone-200 flex-shrink-0"></i>
               <span class="truncate">Cuadre Diario de Caja</span>
             </div>
-            <span id="navCajaDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0"></span>
+            <span id="navCajaDot" class="w-2.5 h-2.5 rounded-full bg-[#f59e0b] flex-shrink-0"></span>
           </button>
 
-          <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400">Gestión & Ventas Web</p>
+          <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-stone-200/80">Gestión & Ventas Web</p>
 
-          <button onclick="navigate('clientes')" data-nav="clientes" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-900/70">
-            <i data-lucide="users" class="w-4 h-4 text-emerald-300 flex-shrink-0"></i>
-            <span class="truncate">Clientes y Créditos</span>
-          </button>
-
-          <button onclick="navigate('reportes')" data-nav="reportes" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-900/70">
-            <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-300 flex-shrink-0"></i>
-            <span class="truncate">Reportes y Analítica</span>
-          </button>
-
-          <button onclick="navigate('config')" data-nav="config" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-900/70">
-            <i data-lucide="settings" class="w-4 h-4 text-emerald-300 flex-shrink-0"></i>
-            <span class="truncate">Configuración Empresa</span>
-          </button>
-
-          <button onclick="navigate('catalogo')" data-nav="catalogo" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 mt-2">
+          <button onclick="navigate('clientes')" data-nav="clientes" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-stone-100 hover:bg-[#14532d]">
             <div class="flex items-center gap-3 min-w-0">
-              <i data-lucide="globe" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
+              <i data-lucide="users" class="w-4 h-4 text-stone-200 flex-shrink-0"></i>
+              <span class="truncate">Clientes y Créditos</span>
+            </div>
+          </button>
+
+          <button onclick="navigate('reportes')" data-nav="reportes" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-stone-100 hover:bg-[#14532d]">
+            <div class="flex items-center gap-3 min-w-0">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-stone-200 flex-shrink-0"></i>
+              <span class="truncate">Reportes y Analítica</span>
+            </div>
+          </button>
+
+          <button onclick="navigate('config')" data-nav="config" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-stone-100 hover:bg-[#14532d]">
+            <div class="flex items-center gap-3 min-w-0">
+              <i data-lucide="settings" class="w-4 h-4 text-stone-200 flex-shrink-0"></i>
+              <span class="truncate">Configuración Empresa</span>
+            </div>
+          </button>
+
+          <button onclick="navigate('catalogo')" data-nav="catalogo" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-bold transition bg-[#d97706] text-white hover:bg-amber-600 shadow-xs mt-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <i data-lucide="globe" class="w-4 h-4 text-white flex-shrink-0"></i>
               <span class="truncate">Agrovalle Online</span>
             </div>
-            <i data-lucide="external-link" class="w-3.5 h-3.5 text-amber-400 flex-shrink-0"></i>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-white flex-shrink-0"></i>
           </button>
         </nav>
       </div>
 
       <!-- Pie Sidebar -->
-      <div class="p-4 border-t border-emerald-900 bg-emerald-950 space-y-2.5">
-        <div class="bg-emerald-900/70 rounded-xl p-3 border border-emerald-800">
+      <div class="p-4 border-t border-[#14532d] bg-[#14532d]/70 space-y-2.5">
+        <div class="bg-[#166534] rounded-xl p-3 border border-green-700">
           <div class="flex items-center justify-between text-xs mb-1">
-            <span class="text-emerald-300">Caja Actual:</span>
-            <span id="sidebarCajaBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300">Abierta</span>
+            <span class="text-stone-200">Efectivo en Caja:</span>
+            <span id="sidebarCajaBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#d97706] text-white">Abierta</span>
           </div>
           <p id="sidebarCajaMonto" class="text-sm font-extrabold text-white">L. 0.00</p>
         </div>
-        <button onclick="confirmResetDemo()" class="w-full py-2 px-3 rounded-xl bg-emerald-900/60 hover:bg-rose-900/80 text-emerald-200 hover:text-white text-xs font-medium flex items-center justify-center gap-2 transition border border-emerald-800">
+        <button onclick="confirmResetDemo()" class="w-full py-2 px-3 rounded-xl bg-[#14532d] hover:bg-red-700 text-stone-100 hover:text-white text-xs font-medium flex items-center justify-center gap-2 transition border border-green-700">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
           <span>Restaurar Datos Demo</span>
         </button>
@@ -163,30 +171,30 @@
     </aside>
 
     <!-- ÁREA PRINCIPAL FLUIDA -->
-    <div class="flex-1 min-w-0 w-full flex flex-col bg-stone-100 overflow-x-hidden">
+    <div class="flex-1 min-w-0 w-full flex flex-col bg-[#f5f5f4] overflow-x-hidden">
 
       <!-- HEADER SUPERIOR -->
-      <header class="bg-white border-b border-stone-200 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+      <header class="bg-white border-b border-[#e7e5e4] px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
         <div class="flex items-center gap-3 min-w-0">
-          <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-stone-100 text-stone-700 hover:bg-stone-200">
+          <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-[#f5f5f4] text-stone-700 hover:bg-[#e7e5e4]">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <h2 id="pageTitle" class="text-lg sm:text-xl font-extrabold text-stone-800 truncate">Dashboard General</h2>
-              <span id="headerCompanyTag" class="hidden sm:inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">Agrocomercial del Valle</span>
+              <span id="headerCompanyTag" class="hidden sm:inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#fef3c7] text-amber-800 border border-amber-200">Agrocomercial del Valle</span>
             </div>
             <p id="pageSubtitle" class="text-xs text-stone-500 truncate">Resumen operativo, ventas e inventario agropecuario</p>
           </div>
         </div>
 
         <div class="flex items-center gap-2.5 flex-wrap">
-          <button onclick="navigate('pos')" class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold shadow-xs flex items-center gap-1.5 transition">
+          <button onclick="navigate('pos')" class="px-3.5 py-2 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white text-xs sm:text-sm font-bold shadow-xs flex items-center gap-1.5 transition">
             <i data-lucide="plus-circle" class="w-4 h-4"></i>
             <span>Nueva Venta</span>
           </button>
-          <button onclick="navigate('caja')" id="headerCajaBadge" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-300 text-xs font-bold flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+          <button onclick="navigate('caja')" id="headerCajaBadge" class="px-3 py-1.5 rounded-xl bg-green-50 text-[#166534] border border-green-200 text-xs font-bold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#166534] animate-pulse"></span>
             <span>Caja Abierta</span>
           </button>
         </div>
@@ -199,89 +207,80 @@
         <!-- 1. DASHBOARD GENERAL                                            -->
         <!-- =============================================================== -->
         <section id="view-dashboard" class="view-section space-y-6">
-          <!-- KPIs -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs">
+            <div class="bg-white p-5 rounded-2xl border border-[#e7e5e4] shadow-xs">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Ventas de Hoy</span>
-                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                <span class="w-9 h-9 rounded-xl bg-green-50 text-[#166534] flex items-center justify-center">
                   <i data-lucide="trending-up" class="w-5 h-5"></i>
-                </div>
+                </span>
               </div>
-              <p id="kpiVentasHoy" class="text-2xl font-black text-emerald-800 mt-2">L. 0.00</p>
+              <p id="kpiVentasHoy" class="text-2xl font-extrabold text-[#166534] mt-2">L. 0.00</p>
               <p id="kpiFacturasHoy" class="text-xs text-stone-500 mt-1">0 facturas emitidas hoy</p>
             </div>
 
-            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs">
+            <div class="bg-white p-5 rounded-2xl border border-[#e7e5e4] shadow-xs">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Valor Inventario</span>
-                <div class="w-9 h-9 rounded-xl bg-stone-200 text-stone-800 flex items-center justify-center">
+                <span class="w-9 h-9 rounded-xl bg-[#fef3c7] text-[#d97706] flex items-center justify-center">
                   <i data-lucide="warehouse" class="w-5 h-5"></i>
-                </div>
+                </span>
               </div>
-              <p id="kpiValorInv" class="text-2xl font-black text-stone-800 mt-2">L. 0.00</p>
+              <p id="kpiValorInv" class="text-2xl font-extrabold text-stone-800 mt-2">L. 0.00</p>
               <p id="kpiTotalSkus" class="text-xs text-stone-500 mt-1">0 productos activos en bodega</p>
             </div>
 
-            <div onclick="navigate('inventario')" class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs cursor-pointer hover:border-amber-400 transition">
+            <div onclick="navigate('inventario')" class="bg-white p-5 rounded-2xl border border-[#e7e5e4] shadow-xs cursor-pointer hover:border-amber-400 transition">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Alertas Stock / Lotes</span>
-                <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Alertas Stock / Lote</span>
+                <span class="w-9 h-9 rounded-xl bg-[#fef3c7] text-[#d97706] flex items-center justify-center">
                   <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-                </div>
+                </span>
               </div>
-              <p id="kpiAlertas" class="text-2xl font-black text-amber-600 mt-2">0 Alertas</p>
-              <p class="text-xs text-stone-500 mt-1">Click para revisar lotes y mínimos</p>
+              <p id="kpiAlertas" class="text-2xl font-extrabold text-[#d97706] mt-2">0 Alertas</p>
+              <p class="text-xs text-stone-500 mt-1">Toque para revisar insumos</p>
             </div>
 
-            <div onclick="navigate('clientes')" class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs cursor-pointer hover:border-emerald-500 transition">
+            <div onclick="navigate('clientes')" class="bg-white p-5 rounded-2xl border border-[#e7e5e4] shadow-xs cursor-pointer hover:border-[#166534] transition">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Cuentas por Cobrar</span>
-                <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center">
+                <span class="w-9 h-9 rounded-xl bg-green-50 text-[#166534] flex items-center justify-center">
                   <i data-lucide="wallet" class="w-5 h-5"></i>
-                </div>
+                </span>
               </div>
-              <p id="kpiCxc" class="text-2xl font-black text-rose-700 mt-2">L. 0.00</p>
-              <p id="kpiDeudores" class="text-xs text-stone-500 mt-1">0 productores con saldo pendiente</p>
+              <p id="kpiCxc" class="text-2xl font-extrabold text-stone-800 mt-2">L. 0.00</p>
+              <p id="kpiDeudores" class="text-xs text-[#166534] font-semibold mt-1">0 productores con saldo</p>
             </div>
           </div>
 
-          <!-- Gráficos -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-stone-200 shadow-xs min-w-0">
-              <div class="flex items-center justify-between mb-3">
+            <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-[#e7e5e4] shadow-xs space-y-4">
+              <div class="flex items-center justify-between">
                 <div>
                   <h3 class="font-bold text-stone-800">Ventas vs. Compras (Últimos 7 Días)</h3>
-                  <p class="text-xs text-stone-500">Movimiento comercial de Agrocomercial del Valle</p>
+                  <p class="text-xs text-stone-500">Verde: Ventas • Ámbar: Compras de bodega</p>
                 </div>
               </div>
-              <div class="h-64 w-full">
-                <canvas id="chartVentasCompras"></canvas>
-              </div>
+              <div id="cssBarChart" class="h-52 flex items-end justify-between gap-2 pt-4 px-2 bg-[#f5f5f4] rounded-xl border border-[#e7e5e4]"></div>
+              <div id="cssBarLabels" class="grid grid-cols-7 text-center text-[11px] font-semibold text-stone-500"></div>
             </div>
 
-            <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-stone-200 shadow-xs min-w-0">
-              <div class="mb-3">
-                <h3 class="font-bold text-stone-800">Inventario por Línea Agropecuaria</h3>
-                <p class="text-xs text-stone-500">Distribución valorizada en bodega</p>
-              </div>
-              <div class="h-64 w-full">
-                <canvas id="chartCategorias"></canvas>
-              </div>
+            <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-[#e7e5e4] shadow-xs space-y-4">
+              <h3 class="font-bold text-stone-800">Valor de Inventario por Categoría</h3>
+              <div id="cssCategoryChart" class="space-y-3"></div>
             </div>
           </div>
 
-          <!-- Tablas Resumen -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 shadow-xs p-5 min-w-0">
-              <div class="flex items-center justify-between mb-3">
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-[#e7e5e4] shadow-xs p-5 min-w-0">
+              <div class="flex items-center justify-between mb-4">
                 <h3 class="font-bold text-stone-800">Últimas Facturas Emitidas</h3>
-                <button onclick="navigate('reportes')" class="text-xs font-bold text-emerald-800 hover:underline">Ver historial →</button>
+                <button onclick="navigate('reportes')" class="text-xs font-bold text-[#166534] hover:underline">Ver todas →</button>
               </div>
               <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <table class="w-full text-left border-collapse text-sm">
                   <thead>
-                    <tr class="border-b border-stone-200 text-[11px] text-stone-500 uppercase">
+                    <tr class="border-b border-[#e7e5e4] text-xs text-stone-500 uppercase">
                       <th class="py-2.5 px-2">Factura</th>
                       <th class="py-2.5 px-2">Cliente / Identidad</th>
                       <th class="py-2.5 px-2">Pago</th>
@@ -294,162 +293,192 @@
               </div>
             </div>
 
-            <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 shadow-xs p-5 min-w-0">
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="font-bold text-stone-800">Alertas de Stock y Vencimiento</h3>
-                <button onclick="navigate('inventario')" class="text-xs font-bold text-amber-700 hover:underline">Gestionar →</button>
-              </div>
-              <div id="dashAlertasList" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-[#e7e5e4] shadow-xs p-5 min-w-0">
+              <h3 class="font-bold text-stone-800 mb-4">Alertas de Stock y Vencimiento</h3>
+              <div id="dashAlertasList" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
             </div>
           </div>
         </section>
 
         <!-- =============================================================== -->
-        <!-- 2. FACTURACIÓN / POS (MAQUETACIÓN LIMPIA SIN DESBORDES)         -->
+        <!-- 2. FACTURACIÓN / POS (FACTURA ARRIBA, CATÁLOGO OCULTO POR DEFECTO) -->
         <!-- =============================================================== -->
-        <section id="view-pos" class="view-section hidden">
-          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <section id="view-pos" class="view-section hidden space-y-5">
+          <!-- Barra superior discreta de Facturación -->
+          <div class="bg-white px-4 py-3 rounded-2xl border border-[#e7e5e4] shadow-xs flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h3 class="font-bold text-sm text-stone-800">Facturación Rápida — <span class="company-name-text">Agrocomercial del Valle</span></h3>
+              <p class="text-[11px] text-stone-500">Agregue insumos directamente a la factura o abra el catálogo si lo desea</p>
+            </div>
+            <button type="button" id="btnTogglePosCatalog" onclick="togglePOSCatalog()" class="px-3.5 py-2 rounded-xl border border-[#e7e5e4] bg-[#f5f5f4] hover:bg-[#e7e5e4] text-stone-700 text-xs font-bold flex items-center gap-2 transition">
+              <i data-lucide="layout-grid" class="w-4 h-4 text-[#166534]"></i>
+              <span id="posCatalogToggleLabel">Ver / Ocultar Catálogo de Productos</span>
+            </button>
+          </div>
 
-            <!-- COLUMNA IZQUIERDA (7 COLS): CATÁLOGO DE PRODUCTOS -->
-            <div class="xl:col-span-7 min-w-0 space-y-4">
-              <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs space-y-3">
-                <div class="relative">
-                  <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                  <input type="text" id="posSearch" oninput="renderPOSProducts()" placeholder="Buscar insumo por nombre o código SKU..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+          <!-- FACTURA / COBRO ARRIBA Y EN PRIMER PLANO -->
+          <div class="bg-white rounded-2xl border border-[#e7e5e4] p-4 sm:p-6 shadow-sm space-y-5 w-full">
+
+            <!-- Encabezado Orden -->
+            <div class="flex items-center justify-between pb-3 border-b border-[#e7e5e4]">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-[#166534] text-white flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="shopping-bag" class="w-4 h-4 text-amber-300"></i>
                 </div>
-                <div id="posCategoryPills" class="flex flex-wrap gap-2"></div>
+                <div class="min-w-0">
+                  <h3 class="font-bold text-sm sm:text-base text-stone-800 truncate">Factura de Venta</h3>
+                  <p class="text-[11px] text-stone-500 truncate company-name-text">Agrocomercial del Valle</p>
+                </div>
               </div>
-
-              <div id="posProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              <button type="button" onclick="clearPOSCart()" class="text-xs font-bold text-red-600 hover:underline flex-shrink-0">Vaciar Factura</button>
             </div>
 
-            <!-- COLUMNA DERECHA (5 COLS): UN ÚNICO BLOQUE VERTICAL BLANCO -->
-            <div class="xl:col-span-5 min-w-0 w-full">
-              <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm flex flex-col gap-4 w-full">
+            <!-- 1. CLIENTE / PRODUCTOR CON FILTRO POR IDENTIDAD (DNI/RTN) -->
+            <div class="bg-[#f5f5f4] p-3.5 sm:p-4 rounded-xl border border-[#e7e5e4] space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-xs font-bold text-stone-700">1. Cliente / Productor</label>
+                <span id="posClientMatchCount" class="text-[11px] font-bold text-[#166534]">0 disponibles</span>
+              </div>
 
-                <!-- Encabezado Orden -->
-                <div class="flex items-center justify-between pb-3 border-b border-stone-200">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-900 text-white flex items-center justify-center flex-shrink-0">
-                      <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                    </div>
-                    <div class="min-w-0">
-                      <h3 class="font-bold text-sm text-stone-800 truncate">Orden de Facturación</h3>
-                      <p class="text-[11px] text-stone-500 truncate company-name-text">Agrocomercial del Valle</p>
-                    </div>
-                  </div>
-                  <button type="button" onclick="clearPOSCart()" class="text-xs font-semibold text-rose-600 hover:underline flex-shrink-0">Vaciar</button>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+                <div class="md:col-span-5 relative">
+                  <i data-lucide="id-card" class="w-4 h-4 text-[#166534] absolute left-3 top-1/2 -translate-y-1/2"></i>
+                  <input
+                    type="text"
+                    id="posClientFilterInput"
+                    oninput="filterPOSClients()"
+                    placeholder="Filtrar por N° Identidad (DNI/RTN) o nombre..."
+                    class="w-full pl-9 pr-8 py-2 rounded-xl border border-[#e7e5e4] bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#166534]"
+                  />
+                  <button type="button" onclick="clearPOSClientFilter()" title="Limpiar filtro" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 text-xs font-bold">✕</button>
                 </div>
 
-                <!-- 1. BLOQUE CLIENTE / PRODUCTOR CON FILTRO POR IDENTIDAD -->
-                <div class="bg-stone-50 p-3.5 rounded-xl border border-stone-200 space-y-2.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <label class="text-xs font-bold text-stone-700">1. Cliente / Productor</label>
-                    <span id="posClientMatchCount" class="text-[11px] font-semibold text-emerald-800">0 disponibles</span>
-                  </div>
-
-                  <!-- Buscador por Identidad / DNI / RTN o Nombre -->
-                  <div class="relative">
-                    <i data-lucide="id-card" class="w-4 h-4 text-emerald-700 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                    <input
-                      type="text"
-                      id="posClientFilterInput"
-                      oninput="filterPOSClients()"
-                      placeholder="Filtrar por N° Identidad (DNI/RTN) o nombre..."
-                      class="w-full pl-9 pr-8 py-2 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
-                    />
-                    <button type="button" onclick="clearPOSClientFilter()" title="Limpiar filtro" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 text-xs font-bold">✕</button>
-                  </div>
-
-                  <!-- Selector + Botón Rápido Nuevo Cliente -->
-                  <div class="flex items-center gap-2 w-full">
-                    <select id="posClientSelect" onchange="updateSelectedClientInfo()" class="flex-1 min-w-0 w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-700"></select>
-                    <button type="button" onclick="openClientModal()" title="Registrar Nuevo Cliente" class="px-3 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm flex-shrink-0">
-                      +
-                    </button>
-                  </div>
-
-                  <!-- Tarjeta Resumen del Cliente Seleccionado -->
-                  <div id="posSelectedClientCard" class="p-2.5 rounded-lg bg-white border border-stone-200 text-xs flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-stone-600">ID/RTN: <strong id="posSelDni" class="font-mono text-stone-800">0000-0000-00000</strong></span>
-                    <span id="posSelCreditInfo" class="text-emerald-800 font-semibold">Contado</span>
-                  </div>
-                </div>
-
-                <!-- 2. BLOQUE DETALLE DE FACTURA (CARRITO) -->
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-stone-700">2. Detalle de Factura</span>
-                    <span id="posCartItemsCount" class="text-[11px] text-stone-500">0 artículos</span>
-                  </div>
-                  <div id="posCartItems" class="border border-stone-200 rounded-xl p-3 max-h-60 overflow-y-auto divide-y divide-stone-100 bg-stone-50/40"></div>
-                </div>
-
-                <!-- 3. BLOQUE TOTALES Y COBRO -->
-                <div class="bg-stone-50 p-4 rounded-xl border border-stone-200 space-y-3.5">
-                  <!-- Checkbox ISV -->
-                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-stone-700">
-                      <input type="checkbox" id="posApplyTax" onchange="updatePOSTotals()" class="rounded text-emerald-800 focus:ring-emerald-700" />
-                      <span>Aplicar ISV (<span id="posTaxPctLabel">15</span>%)</span>
-                    </label>
-                    <span class="text-[11px] text-stone-500">Insumos exentos por defecto</span>
-                  </div>
-
-                  <!-- Filas de Totales -->
-                  <div class="space-y-1.5 text-sm border-t border-stone-200 pt-2.5">
-                    <div class="flex justify-between items-center text-stone-600">
-                      <span>Subtotal:</span>
-                      <span id="posSubtotal" class="font-semibold text-stone-800">L. 0.00</span>
-                    </div>
-                    <div class="flex justify-between items-center text-stone-600">
-                      <span>ISV (<span id="posTaxPctSummary">15</span>%):</span>
-                      <span id="posTax" class="font-semibold text-stone-800">L. 0.00</span>
-                    </div>
-                    <div class="flex justify-between items-center text-base sm:text-lg font-black text-emerald-950 pt-2 border-t border-stone-300">
-                      <span>TOTAL A PAGAR:</span>
-                      <span id="posTotal">L. 0.00</span>
-                    </div>
-                  </div>
-
-                  <!-- Selector de Método de Pago en Grid 3 Cols -->
-                  <div class="space-y-1.5">
-                    <label class="block text-xs font-bold text-stone-700">Método de Pago</label>
-                    <div class="grid grid-cols-3 gap-2">
-                      <button type="button" onclick="selectPaymentMethod('Efectivo')" data-pay="Efectivo" class="pay-method-btn py-2.5 px-2 rounded-xl border-2 border-emerald-800 bg-emerald-50 text-emerald-950 text-xs font-bold text-center transition">
-                        Efectivo
-                      </button>
-                      <button type="button" onclick="selectPaymentMethod('Transferencia')" data-pay="Transferencia" class="pay-method-btn py-2.5 px-2 rounded-xl border border-stone-300 bg-white text-stone-700 text-xs font-semibold text-center transition">
-                        Transferencia
-                      </button>
-                      <button type="button" onclick="selectPaymentMethod('Crédito')" data-pay="Crédito" class="pay-method-btn py-2.5 px-2 rounded-xl border border-stone-300 bg-white text-stone-700 text-xs font-semibold text-center transition">
-                        Crédito / Fiado
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- Efectivo Recibido y Cambio / Vuelto -->
-                  <div id="posCashCalcBox" class="grid grid-cols-2 gap-3 p-3 rounded-xl bg-white border border-stone-200 items-center">
-                    <div>
-                      <label class="block text-[11px] font-bold text-stone-600 mb-1">Efectivo Recibido (L.)</label>
-                      <input type="number" step="0.01" id="posCashReceived" oninput="updatePOSChange()" placeholder="0.00" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm font-bold text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-700" />
-                    </div>
-                    <div class="text-right">
-                      <span class="block text-[11px] font-bold text-stone-500">Cambio / Vuelto:</span>
-                      <span id="posChangeValue" class="text-base font-black text-emerald-800">L. 0.00</span>
-                    </div>
-                  </div>
-
-                  <!-- Botón Emitir Factura y Ticket -->
-                  <button type="button" onclick="processSale()" class="w-full py-3.5 px-4 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-xl shadow-md flex items-center justify-center gap-2 text-sm transition">
-                    <i data-lucide="printer" class="w-4 h-4"></i>
-                    <span>Emitir Factura y Ticket</span>
+                <div class="md:col-span-7 flex items-center gap-2 w-full">
+                  <select id="posClientSelect" onchange="updateSelectedClientInfo()" class="flex-1 min-w-0 w-full px-3 py-2 rounded-xl border border-[#e7e5e4] bg-white text-xs sm:text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#166534]"></select>
+                  <button type="button" onclick="openClientModal()" title="Registrar Nuevo Cliente" class="px-3 py-2 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white font-bold text-sm flex-shrink-0">
+                    +
                   </button>
                 </div>
+              </div>
 
+              <div class="p-2.5 rounded-lg bg-white border border-[#e7e5e4] text-xs flex flex-wrap items-center justify-between gap-2">
+                <span class="text-stone-600">ID/RTN: <strong id="posSelDni" class="font-mono text-stone-800">0000-0000-00000</strong></span>
+                <span id="posSelCreditInfo" class="text-[#166534] font-bold">Contado</span>
               </div>
             </div>
 
+            <!-- 2. AGREGAR INSUMO RÁPIDO DIRECTAMENTE EN LA FACTURA -->
+            <div class="bg-[#f5f5f4] p-3.5 sm:p-4 rounded-xl border border-[#e7e5e4] space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-xs font-bold text-stone-700">2. Agregar Insumo / Producto Rápido</label>
+                <span class="text-[11px] text-stone-500">Selección directa sin scroll</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+                <div class="sm:col-span-7 min-w-0">
+                  <select id="posQuickProductSelect" class="w-full px-3 py-2.5 rounded-xl border border-[#e7e5e4] bg-white text-xs sm:text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#166534]"></select>
+                </div>
+                <div class="sm:col-span-2">
+                  <input type="number" id="posQuickQty" min="1" value="1" aria-label="Cantidad" class="w-full px-3 py-2.5 rounded-xl border border-[#e7e5e4] bg-white text-xs sm:text-sm font-bold text-stone-800 text-center focus:outline-none focus:ring-2 focus:ring-[#166534]" />
+                </div>
+                <div class="sm:col-span-3">
+                  <button type="button" onclick="addQuickProductToCart()" class="w-full py-2.5 px-3 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-xs transition">
+                    <i data-lucide="plus-circle" class="w-4 h-4 text-amber-300"></i>
+                    <span>Agregar a Factura</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. ÍTEMS DE LA FACTURA -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-stone-700">3. Detalle de Ítems en Factura</span>
+                <span id="posCartItemsCount" class="text-[11px] font-semibold text-stone-500">0 artículos</span>
+              </div>
+              <div id="posCartItems" class="border border-[#e7e5e4] rounded-xl p-3 max-h-64 overflow-y-auto divide-y divide-stone-100 bg-[#f5f5f4]/60"></div>
+            </div>
+
+            <!-- 4. TOTALES, MÉTODO DE PAGO Y COBRO -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 bg-[#f5f5f4] p-4 rounded-xl border border-[#e7e5e4] items-start">
+              <!-- Totales e ISV (6 cols) -->
+              <div class="lg:col-span-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-stone-700">
+                    <input type="checkbox" id="posApplyTax" onchange="updatePOSTotals()" class="rounded text-[#166534] focus:ring-[#166534]" />
+                    <span>Aplicar ISV (<span id="posTaxPctLabel">15</span>%)</span>
+                  </label>
+                  <span class="text-[11px] text-stone-500">Insumos exentos por defecto</span>
+                </div>
+
+                <div class="space-y-1.5 text-sm border-t border-[#e7e5e4] pt-2.5">
+                  <div class="flex justify-between items-center text-stone-600">
+                    <span>Subtotal:</span>
+                    <span id="posSubtotal" class="font-semibold text-stone-800">L. 0.00</span>
+                  </div>
+                  <div class="flex justify-between items-center text-stone-600">
+                    <span>ISV (<span id="posTaxPctSummary">15</span>%):</span>
+                    <span id="posTax" class="font-semibold text-stone-800">L. 0.00</span>
+                  </div>
+                  <div class="flex justify-between items-center text-base sm:text-lg font-black text-[#166534] pt-2 border-t border-stone-300">
+                    <span>TOTAL A PAGAR:</span>
+                    <span id="posTotal">L. 0.00</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Método de Pago, Efectivo/Cambio y Botón Emitir (6 cols) -->
+              <div class="lg:col-span-6 space-y-3.5">
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-bold text-stone-700">Método de Pago</label>
+                  <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="selectPaymentMethod('Efectivo')" data-pay="Efectivo" class="pay-method-btn py-2.5 px-2 rounded-xl border-2 border-[#166534] bg-green-50 text-[#166534] text-xs font-bold text-center transition">
+                      Efectivo
+                    </button>
+                    <button type="button" onclick="selectPaymentMethod('Transferencia')" data-pay="Transferencia" class="pay-method-btn py-2.5 px-2 rounded-xl border border-[#e7e5e4] bg-white text-stone-700 text-xs font-semibold text-center transition">
+                      Transferencia
+                    </button>
+                    <button type="button" onclick="selectPaymentMethod('Crédito')" data-pay="Crédito" class="pay-method-btn py-2.5 px-2 rounded-xl border border-[#e7e5e4] bg-white text-stone-700 text-xs font-semibold text-center transition">
+                      Crédito / Fiado
+                    </button>
+                  </div>
+                </div>
+
+                <div id="posCashCalcBox" class="grid grid-cols-2 gap-3 p-3 rounded-xl bg-white border border-[#e7e5e4] items-center">
+                  <div>
+                    <label class="block text-[11px] font-bold text-stone-600 mb-1">Efectivo Recibido (L.)</label>
+                    <input type="number" step="0.01" id="posCashReceived" oninput="updatePOSChange()" placeholder="0.00" class="w-full px-2.5 py-1.5 rounded-lg border border-[#e7e5e4] text-sm font-bold text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#166534]" />
+                  </div>
+                  <div class="text-right">
+                    <span class="block text-[11px] font-bold text-stone-500">Cambio / Vuelto:</span>
+                    <span id="posChangeValue" class="text-base font-black text-[#166534]">L. 0.00</span>
+                  </div>
+                </div>
+
+                <button type="button" onclick="processSale()" class="w-full py-3.5 px-4 bg-[#166534] hover:bg-[#14532d] text-white font-bold rounded-xl shadow-md flex items-center justify-center gap-2 text-sm transition">
+                  <i data-lucide="printer" class="w-4 h-4"></i>
+                  <span>Emitir Factura y Ticket</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- CATÁLOGO VISUAL DESPLEGABLE (OCULTO POR DEFECTO) -->
+          <div id="posCatalogCollapsible" class="hidden space-y-4 pt-1">
+            <div class="bg-white p-4 rounded-2xl border border-[#e7e5e4] shadow-xs space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-600">Catálogo de Productos</span>
+                <button type="button" onclick="togglePOSCatalog()" class="text-xs font-bold text-stone-500 hover:text-stone-800">Ocultar ↑</button>
+              </div>
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="posSearch" oninput="renderPOSProducts()" placeholder="Buscar insumo por nombre o código SKU..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#e7e5e4] text-sm focus:outline-none focus:ring-2 focus:ring-[#166534]" />
+              </div>
+              <div id="posCategoryPills" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div id="posProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
           </div>
         </section>
 
@@ -457,10 +486,10 @@
         <!-- 3. INVENTARIO Y ROTACIÓN                                        -->
         <!-- =============================================================== -->
         <section id="view-inventario" class="view-section hidden space-y-5">
-          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs flex flex-col lg:flex-row gap-3 justify-between items-stretch lg:items-center">
+          <div class="bg-white p-4 rounded-2xl border border-[#e7e5e4] shadow-xs flex flex-col lg:flex-row gap-3 justify-between items-stretch lg:items-center">
             <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
-              <input type="text" id="invSearch" oninput="renderInventory()" placeholder="Buscar SKU, producto o lote..." class="flex-1 px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
-              <select id="invCatFilter" onchange="renderInventory()" class="px-3.5 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+              <input type="text" id="invSearch" oninput="renderInventory()" placeholder="Buscar SKU, producto o lote..." class="flex-1 px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
+              <select id="invCatFilter" onchange="renderInventory()" class="px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm bg-white">
                 <option value="ALL">Todas las Categorías</option>
                 <option value="Semillas">Semillas</option>
                 <option value="Fertilizantes">Fertilizantes</option>
@@ -469,7 +498,7 @@
                 <option value="Veterinaria">Veterinaria</option>
                 <option value="Herramientas">Herramientas</option>
               </select>
-              <select id="invStatusFilter" onchange="renderInventory()" class="px-3.5 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+              <select id="invStatusFilter" onchange="renderInventory()" class="px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm bg-white">
                 <option value="ALL">Todos los Estados</option>
                 <option value="LOW_STOCK">Stock Crítico</option>
                 <option value="EXPIRING">Vencimiento Próximo (≤60d)</option>
@@ -479,22 +508,22 @@
             </div>
 
             <div class="flex flex-wrap gap-2">
-              <button onclick="openRestockModal()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <button onclick="openRestockModal()" class="px-4 py-2 rounded-xl bg-[#d97706] hover:bg-amber-600 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
                 <i data-lucide="package-plus" class="w-4 h-4"></i>
                 <span>Entrada Stock</span>
               </button>
-              <button onclick="openProductModal()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <button onclick="openProductModal()" class="px-4 py-2 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
                 <i data-lucide="plus" class="w-4 h-4"></i>
                 <span>Nuevo Producto</span>
               </button>
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
+          <div class="bg-white rounded-2xl border border-[#e7e5e4] shadow-xs overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr class="bg-stone-50 border-b border-stone-200 text-[11px] font-bold uppercase text-stone-500">
+                  <tr class="bg-[#f5f5f4] border-b border-[#e7e5e4] text-[11px] font-bold uppercase text-stone-500">
                     <th class="py-3 px-4">SKU / Producto</th>
                     <th class="py-3 px-4">Categoría</th>
                     <th class="py-3 px-4 text-right">Stock</th>
@@ -514,61 +543,57 @@
         <!-- 4. CUADRE DIARIO DE CAJA (DETALLADO E IMPRIMIBLE)               -->
         <!-- =============================================================== -->
         <section id="view-caja" class="view-section hidden space-y-6">
-          <!-- Banner Estado Caja -->
-          <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-[#e7e5e4] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div class="flex items-center gap-2">
                 <h3 id="cajaBannerTitle" class="text-lg font-extrabold text-stone-800">Turno de Caja Activo</h3>
-                <span id="cajaBannerBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">ABIERTA</span>
+                <span id="cajaBannerBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-[#166534]">ABIERTA</span>
               </div>
               <p id="cajaBannerSub" class="text-xs text-stone-500 mt-1">Apertura registrada con fondo inicial</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button id="btnAddExpense" onclick="openExpenseModal()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <button id="btnAddExpense" onclick="openExpenseModal()" class="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-bold flex items-center gap-1.5">
                 <i data-lucide="minus-circle" class="w-4 h-4"></i>
                 <span>Registrar Egreso / Gasto</span>
               </button>
-              <button id="btnOpenCaja" onclick="openOpenCajaModal()" class="hidden px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <button id="btnOpenCaja" onclick="openOpenCajaModal()" class="hidden px-4 py-2 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
                 <i data-lucide="key-round" class="w-4 h-4"></i>
                 <span>Abrir Nuevo Turno</span>
               </button>
             </div>
           </div>
 
-          <!-- Tarjetas Resumen de Caja -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div class="bg-white p-4 rounded-2xl border border-stone-200">
+            <div class="bg-white p-4 rounded-2xl border border-[#e7e5e4]">
               <span class="text-xs font-semibold text-stone-500">Fondo Inicial</span>
               <p id="cajaInicialVal" class="text-xl font-extrabold text-stone-800 mt-1">L. 0.00</p>
             </div>
-            <div class="bg-white p-4 rounded-2xl border border-stone-200">
+            <div class="bg-white p-4 rounded-2xl border border-[#e7e5e4]">
               <span class="text-xs font-semibold text-stone-500">Ventas en Efectivo</span>
-              <p id="cajaVentasEfecVal" class="text-xl font-extrabold text-emerald-700 mt-1">+ L. 0.00</p>
+              <p id="cajaVentasEfecVal" class="text-xl font-extrabold text-[#166534] mt-1">+ L. 0.00</p>
             </div>
-            <div class="bg-white p-4 rounded-2xl border border-stone-200">
+            <div class="bg-white p-4 rounded-2xl border border-[#e7e5e4]">
               <span class="text-xs font-semibold text-stone-500">Abonos Cobrados (Efec.)</span>
-              <p id="cajaAbonosVal" class="text-xl font-extrabold text-emerald-700 mt-1">+ L. 0.00</p>
+              <p id="cajaAbonosVal" class="text-xl font-extrabold text-[#166534] mt-1">+ L. 0.00</p>
             </div>
-            <div class="bg-white p-4 rounded-2xl border border-stone-200">
+            <div class="bg-white p-4 rounded-2xl border border-[#e7e5e4]">
               <span class="text-xs font-semibold text-stone-500">Egresos / Gastos</span>
-              <p id="cajaGastosVal" class="text-xl font-extrabold text-rose-700 mt-1">- L. 0.00</p>
+              <p id="cajaGastosVal" class="text-xl font-extrabold text-red-600 mt-1">- L. 0.00</p>
             </div>
-            <div class="bg-emerald-950 text-white p-4 rounded-2xl shadow-sm">
-              <span class="text-xs font-semibold text-emerald-300">Efectivo Esperado Gaveta</span>
+            <div class="bg-[#166534] text-white p-4 rounded-2xl shadow-sm border-b-4 border-[#d97706]">
+              <span class="text-xs font-semibold text-green-100">Efectivo Esperado Gaveta</span>
               <p id="cajaEsperadoVal" class="text-xl font-black text-white mt-1">L. 0.00</p>
             </div>
           </div>
 
-          <!-- Arqueo + Movimientos del Turno -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Formulario Arqueo y Cierre -->
-            <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-stone-200 shadow-xs space-y-4">
+            <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-[#e7e5e4] shadow-xs space-y-4">
               <h4 class="font-bold text-stone-800 flex items-center gap-2">
-                <i data-lucide="coins" class="w-5 h-5 text-amber-600"></i>
+                <i data-lucide="coins" class="w-5 h-5 text-[#d97706]"></i>
                 <span>Arqueo Físico y Cierre de Caja</span>
               </h4>
 
-              <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-1.5">
+              <div class="p-3 rounded-xl bg-[#f5f5f4] border border-[#e7e5e4] text-xs space-y-1.5">
                 <div class="flex justify-between">
                   <span class="text-stone-600">Ventas Transferencia (Banco):</span>
                   <strong id="cajaTransfInfo">L. 0.00</strong>
@@ -581,42 +606,41 @@
 
               <div>
                 <label class="block text-xs font-bold text-stone-700 mb-1">Efectivo Físico Contado en Gaveta (L.) *</label>
-                <input type="number" step="0.01" id="cajaCountedInput" oninput="calcCajaDiff()" placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-lg font-extrabold text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+                <input type="number" step="0.01" id="cajaCountedInput" oninput="calcCajaDiff()" placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e7e5e4] text-lg font-extrabold text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#166534]" />
               </div>
 
-              <div id="cajaDiffBox" class="p-3.5 rounded-xl bg-stone-100 flex items-center justify-between">
+              <div id="cajaDiffBox" class="p-3.5 rounded-xl bg-[#f5f5f4] flex items-center justify-between">
                 <span class="text-xs font-bold text-stone-600">Diferencia (Sobrante / Faltante):</span>
                 <span id="cajaDiffText" class="text-base font-black text-stone-800">L. 0.00</span>
               </div>
 
               <div>
                 <label class="block text-xs font-bold text-stone-700 mb-1">Observaciones del Cierre</label>
-                <textarea id="cajaNotesInput" rows="2" placeholder="Ej. Cuadre sin novedad, efectivo entregado a gerencia..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm"></textarea>
+                <textarea id="cajaNotesInput" rows="2" placeholder="Ej. Cuadre sin novedad, efectivo entregado a gerencia..." class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-xs sm:text-sm"></textarea>
               </div>
 
-              <button id="btnCloseCaja" onclick="closeCajaRegister()" class="w-full py-3 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow flex items-center justify-center gap-2">
+              <button id="btnCloseCaja" onclick="closeCajaRegister()" class="w-full py-3 px-4 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white font-bold text-sm shadow flex items-center justify-center gap-2">
                 <i data-lucide="printer" class="w-4 h-4"></i>
                 <span>Cerrar Caja e Imprimir Detalle</span>
               </button>
             </div>
 
-            <!-- Egresos del Turno + Historial de Cierres Reimprimibles -->
             <div class="lg:col-span-7 space-y-6">
-              <div class="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
-                <div class="p-4 border-b border-stone-200 flex items-center justify-between">
+              <div class="bg-white rounded-2xl border border-[#e7e5e4] shadow-xs overflow-hidden">
+                <div class="p-4 border-b border-[#e7e5e4] bg-[#f5f5f4] flex items-center justify-between">
                   <h4 class="font-bold text-sm text-stone-800">Egresos y Gastos del Turno Actual</h4>
                   <span class="text-xs text-stone-500">Descuentan de gaveta</span>
                 </div>
                 <div id="cajaExpensesList" class="divide-y divide-stone-100 max-h-48 overflow-y-auto"></div>
               </div>
 
-              <div class="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
-                <div class="p-4 border-b border-stone-200">
+              <div class="bg-white rounded-2xl border border-[#e7e5e4] shadow-xs overflow-hidden">
+                <div class="p-4 border-b border-[#e7e5e4] bg-[#f5f5f4]">
                   <h4 class="font-bold text-sm text-stone-800">Historial de Cierres de Caja (Reimprimibles)</h4>
                 </div>
                 <div class="overflow-x-auto max-h-64">
                   <table class="w-full text-left text-xs">
-                    <thead class="bg-stone-50 text-stone-500 uppercase font-bold border-b border-stone-200">
+                    <thead class="bg-[#f5f5f4] text-stone-500 uppercase font-bold border-b border-[#e7e5e4]">
                       <tr>
                         <th class="py-2.5 px-3">Fecha</th>
                         <th class="py-2.5 px-3 text-right">Esperado</th>
@@ -637,10 +661,10 @@
         <!-- 5. CATÁLOGO WEB PÚBLICO (AGROVALLE ONLINE - WHATSAPP)           -->
         <!-- =============================================================== -->
         <section id="view-catalogo" class="view-section hidden space-y-6">
-          <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-stone-800 text-white p-6 sm:p-8 shadow">
-            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-2">Catálogo Digital Agrovalle</span>
+          <div class="rounded-2xl bg-gradient-to-r from-[#14532d] via-[#166534] to-[#b45309] text-white p-6 sm:p-8 shadow">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#d97706] text-white text-xs font-bold mb-2">Catálogo Digital Agrovalle</span>
             <h2 class="text-2xl sm:text-3xl font-black"><span class="company-name-text">Agrocomercial del Valle</span> — Tienda en Línea</h2>
-            <p class="text-xs sm:text-sm text-emerald-100 mt-1 max-w-2xl">Consulte existencias actualizadas y arme su lista de pedido para enviarla directamente por WhatsApp a nuestra sala de ventas.</p>
+            <p class="text-xs sm:text-sm text-green-100 mt-1 max-w-2xl">Consulte existencias actualizadas y arme su lista de pedido para enviarla directamente por WhatsApp a nuestra sala de ventas.</p>
             <div class="mt-4 flex flex-col sm:flex-row gap-2.5 max-w-2xl">
               <input type="text" id="webSearchInput" oninput="renderWebCatalog()" placeholder="¿Qué producto busca para su finca?" class="flex-1 px-4 py-2.5 rounded-xl text-stone-800 text-sm" />
               <select id="webCatSelect" onchange="renderWebCatalog()" class="px-4 py-2.5 rounded-xl text-stone-800 text-sm bg-white font-medium">
@@ -655,18 +679,17 @@
             </div>
           </div>
 
-          <!-- Barra Pedido WhatsApp -->
-          <div id="webOrderBar" class="hidden bg-emerald-50 border border-emerald-300 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div id="webOrderBar" class="hidden bg-[#fef3c7] border border-amber-300 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <span id="webOrderBadge" class="w-9 h-9 rounded-xl bg-emerald-800 text-white font-extrabold flex items-center justify-center">0</span>
+              <span id="webOrderBadge" class="w-9 h-9 rounded-xl bg-[#d97706] text-white font-extrabold flex items-center justify-center">0</span>
               <div>
-                <p class="font-bold text-sm text-emerald-950">Pedido Listo para Enviar</p>
-                <p id="webOrderTotalText" class="text-xs text-emerald-800">Total estimado: L. 0.00</p>
+                <p class="font-bold text-sm text-stone-800">Pedido Listo para Enviar</p>
+                <p id="webOrderTotalText" class="text-xs text-amber-800 font-semibold">Total estimado: L. 0.00</p>
               </div>
             </div>
             <div class="flex gap-2 w-full sm:w-auto">
-              <button onclick="clearWebOrder()" class="px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-xs font-bold text-stone-700">Vaciar</button>
-              <button onclick="sendWhatsAppOrder()" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+              <button onclick="clearWebOrder()" class="px-3.5 py-2 rounded-xl bg-white border border-[#e7e5e4] text-xs font-bold text-stone-700">Vaciar</button>
+              <button onclick="sendWhatsAppOrder()" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
                 <i data-lucide="message-circle" class="w-4 h-4"></i>
                 <span>Enviar por WhatsApp</span>
               </button>
@@ -680,9 +703,9 @@
         <!-- 6. CLIENTES Y CRÉDITOS                                          -->
         <!-- =============================================================== -->
         <section id="view-clientes" class="view-section hidden space-y-5">
-          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs flex flex-col sm:flex-row justify-between gap-3">
-            <input type="text" id="clientSearchInput" oninput="renderClients()" placeholder="Buscar por N° Identidad (DNI/RTN), nombre o finca..." class="flex-1 max-w-md px-4 py-2 rounded-xl border border-stone-300 text-sm" />
-            <button onclick="openClientModal()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+          <div class="bg-white p-4 rounded-2xl border border-[#e7e5e4] shadow-xs flex flex-col sm:flex-row justify-between gap-3">
+            <input type="text" id="clientSearchInput" oninput="renderClients()" placeholder="Buscar por N° Identidad (DNI/RTN), nombre o finca..." class="flex-1 max-w-md px-4 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
+            <button onclick="openClientModal()" class="px-4 py-2 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
               <i data-lucide="user-plus" class="w-4 h-4"></i>
               <span>Registrar Productor / Cliente</span>
             </button>
@@ -695,46 +718,46 @@
         <!-- 7. REPORTES Y ANALÍTICA                                         -->
         <!-- =============================================================== -->
         <section id="view-reportes" class="view-section hidden space-y-6">
-          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-[#e7e5e4] shadow-xs flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 max-w-md">
               <div>
                 <label class="block text-xs font-bold text-stone-600 mb-1">Desde</label>
-                <input type="date" id="repFromDate" onchange="renderReports()" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+                <input type="date" id="repFromDate" onchange="renderReports()" class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-stone-600 mb-1">Hasta</label>
-                <input type="date" id="repToDate" onchange="renderReports()" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+                <input type="date" id="repToDate" onchange="renderReports()" class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
               </div>
             </div>
-            <button onclick="exportSalesCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+            <button onclick="exportSalesCSV()" class="px-4 py-2.5 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
               <i data-lucide="download" class="w-4 h-4"></i>
               <span>Exportar Reporte CSV</span>
             </button>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-white p-5 rounded-2xl border border-stone-200">
+            <div class="bg-white p-5 rounded-2xl border border-[#e7e5e4]">
               <span class="text-xs font-bold uppercase text-stone-500">Ingresos Totales</span>
               <p id="repRevenueVal" class="text-2xl font-black text-stone-800 mt-1">L. 0.00</p>
             </div>
-            <div class="bg-white p-5 rounded-2xl border border-stone-200">
+            <div class="bg-white p-5 rounded-2xl border border-[#e7e5e4]">
               <span class="text-xs font-bold uppercase text-stone-500">Costo Mercancía</span>
-              <p id="repCostVal" class="text-2xl font-black text-amber-700 mt-1">L. 0.00</p>
+              <p id="repCostVal" class="text-2xl font-black text-[#d97706] mt-1">L. 0.00</p>
             </div>
-            <div class="bg-emerald-50 p-5 rounded-2xl border border-emerald-300">
-              <span class="text-xs font-bold uppercase text-emerald-900">Utilidad Bruta Estimada</span>
-              <p id="repProfitVal" class="text-2xl font-black text-emerald-800 mt-1">L. 0.00</p>
-              <p id="repMarginText" class="text-xs text-emerald-700 font-semibold mt-1">Margen: 0%</p>
+            <div class="bg-green-50 p-5 rounded-2xl border border-green-200">
+              <span class="text-xs font-bold uppercase text-[#166534]">Utilidad Bruta Estimada</span>
+              <p id="repProfitVal" class="text-2xl font-black text-[#166534] mt-1">L. 0.00</p>
+              <p id="repMarginText" class="text-xs text-[#166534] font-semibold mt-1">Margen: 0%</p>
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
-            <div class="p-4 border-b border-stone-200">
+          <div class="bg-white rounded-2xl border border-[#e7e5e4] shadow-xs overflow-hidden">
+            <div class="p-4 border-b border-[#e7e5e4] bg-[#f5f5f4]">
               <h4 class="font-bold text-sm text-stone-800">Facturas Emitidas en el Periodo</h4>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
-                <thead class="bg-stone-50 text-stone-500 uppercase font-bold border-b border-stone-200">
+                <thead class="bg-[#f5f5f4] text-stone-500 uppercase font-bold border-b border-[#e7e5e4]">
                   <tr>
                     <th class="py-3 px-4">Factura</th>
                     <th class="py-3 px-4">Fecha / Hora</th>
@@ -756,8 +779,8 @@
         <!-- 8. CONFIGURACIÓN EMPRESA                                        -->
         <!-- =============================================================== -->
         <section id="view-config" class="view-section hidden max-w-2xl">
-          <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-xs space-y-5">
-            <div class="border-b border-stone-200 pb-3">
+          <div class="bg-white p-6 rounded-2xl border border-[#e7e5e4] shadow-xs space-y-5">
+            <div class="border-b border-[#e7e5e4] pb-3">
               <h3 class="font-bold text-lg text-stone-800">Configuración de Empresa</h3>
               <p class="text-xs text-stone-500">Datos fiscales y comerciales impresos en facturas y cierres de caja</p>
             </div>
@@ -765,33 +788,33 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-xs font-bold text-stone-700 mb-1">Nombre Comercial *</label>
-                  <input type="text" id="cfgName" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-semibold" />
+                  <input type="text" id="cfgName" required class="w-full px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm font-semibold" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-stone-700 mb-1">RTN Empresa *</label>
-                  <input type="text" id="cfgRtn" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-mono" />
+                  <input type="text" id="cfgRtn" required class="w-full px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm font-mono" />
                 </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-xs font-bold text-stone-700 mb-1">Teléfono / WhatsApp (ej. 50498451230) *</label>
-                  <input type="text" id="cfgPhone" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+                  <input type="text" id="cfgPhone" required class="w-full px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-stone-700 mb-1">Tasa ISV (%) *</label>
-                  <input type="number" step="0.01" id="cfgTax" required min="0" max="50" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-bold" />
+                  <input type="number" step="0.01" id="cfgTax" required min="0" max="50" class="w-full px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm font-bold" />
                 </div>
               </div>
               <div>
                 <label class="block text-xs font-bold text-stone-700 mb-1">Dirección Física *</label>
-                <input type="text" id="cfgAddress" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+                <input type="text" id="cfgAddress" required class="w-full px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-stone-700 mb-1">Mensaje Pie de Ticket</label>
-                <input type="text" id="cfgFooter" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+                <input type="text" id="cfgFooter" class="w-full px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
               </div>
               <div class="pt-2 flex justify-end">
-                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white text-sm font-bold">
                   Guardar Cambios
                 </button>
               </div>
@@ -808,21 +831,20 @@
   <!-- =================================================================== -->
   <div id="printModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-      <div class="no-print p-4 bg-emerald-950 text-white flex items-center justify-between">
+      <div class="no-print p-4 bg-[#166534] text-white flex items-center justify-between">
         <h3 id="printModalTitle" class="font-bold text-sm sm:text-base">Comprobante Imprimible</h3>
-        <button onclick="closeModal('printModal')" class="text-emerald-300 hover:text-white">
+        <button onclick="closeModal('printModal')" class="text-green-100 hover:text-white">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <!-- ÁREA QUE SE IMPRIME -->
       <div id="printArea" class="p-6 overflow-y-auto text-xs text-stone-900 space-y-4 bg-white font-mono"></div>
 
-      <div class="no-print p-4 bg-stone-100 border-t border-stone-200 flex gap-3">
-        <button onclick="closeModal('printModal')" class="flex-1 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-700 text-xs font-bold hover:bg-stone-50">
+      <div class="no-print p-4 bg-[#f5f5f4] border-t border-[#e7e5e4] flex gap-3">
+        <button onclick="closeModal('printModal')" class="flex-1 py-2.5 rounded-xl border border-[#e7e5e4] bg-white text-stone-700 text-xs font-bold hover:bg-stone-50">
           Cerrar
         </button>
-        <button onclick="window.print()" class="flex-1 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold flex items-center justify-center gap-2">
+        <button onclick="window.print()" class="flex-1 py-2.5 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white text-xs font-bold flex items-center justify-center gap-2">
           <i data-lucide="printer" class="w-4 h-4"></i>
           <span>Imprimir Documento</span>
         </button>
@@ -837,20 +859,20 @@
   <!-- Modal Producto -->
   <div id="productModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
-      <div class="p-4 bg-emerald-950 text-white flex items-center justify-between">
+      <div class="p-4 bg-[#166534] text-white flex items-center justify-between">
         <h3 id="prodModalTitle" class="font-bold text-base">Producto Agropecuario</h3>
-        <button onclick="closeModal('productModal')" class="text-emerald-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('productModal')" class="text-green-100 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form onsubmit="saveProduct(event)" class="p-5 space-y-3.5 max-h-[80vh] overflow-y-auto">
         <input type="hidden" id="prodId" />
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">SKU *</label>
-            <input type="text" id="prodSku" required class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input type="text" id="prodSku" required class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Categoría *</label>
-            <select id="prodCategory" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+            <select id="prodCategory" class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm bg-white">
               <option value="Semillas">Semillas</option>
               <option value="Fertilizantes">Fertilizantes</option>
               <option value="Agroquímicos">Agroquímicos</option>
@@ -862,20 +884,20 @@
         </div>
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">Nombre del Producto *</label>
-          <input type="text" id="prodName" required class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          <input type="text" id="prodName" required class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
         </div>
         <div class="grid grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Stock *</label>
-            <input type="number" id="prodStock" required min="0" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input type="number" id="prodStock" required min="0" class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Stock Mín. *</label>
-            <input type="number" id="prodMinStock" required min="1" value="10" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input type="number" id="prodMinStock" required min="1" value="10" class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Unidad *</label>
-            <select id="prodUnit" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+            <select id="prodUnit" class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm bg-white">
               <option value="Sacos">Sacos</option>
               <option value="Litros">Litros</option>
               <option value="Kg">Kg</option>
@@ -888,26 +910,26 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Costo Compra (L.) *</label>
-            <input type="number" step="0.01" id="prodCost" required min="0" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input type="number" step="0.01" id="prodCost" required min="0" class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Precio Venta (L.) *</label>
-            <input type="number" step="0.01" id="prodPrice" required min="0" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input type="number" step="0.01" id="prodPrice" required min="0" class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Lote</label>
-            <input type="text" id="prodBatch" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input type="text" id="prodBatch" class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Fecha Vencimiento</label>
-            <input type="date" id="prodExpiry" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input type="date" id="prodExpiry" class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
           </div>
         </div>
-        <div class="pt-3 flex justify-end gap-2 border-t border-stone-200">
+        <div class="pt-3 flex justify-end gap-2 border-t border-[#e7e5e4]">
           <button type="button" onclick="closeModal('productModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-stone-600">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Guardar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white text-xs font-bold">Guardar</button>
         </div>
       </form>
     </div>
@@ -916,28 +938,28 @@
   <!-- Modal Entrada Stock -->
   <div id="restockModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
-      <div class="p-4 bg-amber-700 text-white flex items-center justify-between">
+      <div class="p-4 bg-[#d97706] text-white flex items-center justify-between">
         <h3 class="font-bold text-base">Entrada de Mercancía a Bodega</h3>
-        <button onclick="closeModal('restockModal')" class="text-amber-100 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('restockModal')" class="text-white/80 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form onsubmit="processRestock(event)" class="p-5 space-y-4">
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">Producto *</label>
-          <select id="restockProdSelect" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white"></select>
+          <select id="restockProdSelect" class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm bg-white"></select>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Cantidad Ingreso *</label>
-            <input type="number" id="restockQty" required min="1" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input type="number" id="restockQty" required min="1" class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Nuevo Costo (Opcional)</label>
-            <input type="number" step="0.01" id="restockCost" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input type="number" step="0.01" id="restockCost" class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
           </div>
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeModal('restockModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-stone-600">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">Registrar Entrada</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#d97706] hover:bg-amber-600 text-white text-xs font-bold">Registrar Entrada</button>
         </div>
       </form>
     </div>
@@ -946,37 +968,37 @@
   <!-- Modal Cliente (Con Identidad DNI/RTN) -->
   <div id="clientModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
-      <div class="p-4 bg-emerald-950 text-white flex items-center justify-between">
+      <div class="p-4 bg-[#166534] text-white flex items-center justify-between">
         <h3 id="clientModalTitle" class="font-bold text-base">Productor / Cliente</h3>
-        <button onclick="closeModal('clientModal')" class="text-emerald-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('clientModal')" class="text-green-100 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form onsubmit="saveClient(event)" class="p-5 space-y-3.5">
         <input type="hidden" id="cliId" />
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">N° Identidad (DNI) o RTN *</label>
-          <input type="text" id="cliDni" required placeholder="Ej. 0615-1985-00342" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-mono" />
+          <input type="text" id="cliDni" required placeholder="Ej. 0615-1985-00342" class="w-full px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm font-mono" />
         </div>
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">Nombre Completo *</label>
-          <input type="text" id="cliName" required placeholder="Ej. Don Carlos Mendoza" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          <input type="text" id="cliName" required placeholder="Ej. Don Carlos Mendoza" class="w-full px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">Finca / Empresa</label>
-          <input type="text" id="cliFarm" placeholder="Ej. Hacienda El Valle" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          <input type="text" id="cliFarm" placeholder="Ej. Hacienda El Valle" class="w-full px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Teléfono *</label>
-            <input type="text" id="cliPhone" required placeholder="Ej. 9876-5432" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input type="text" id="cliPhone" required placeholder="Ej. 9876-5432" class="w-full px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Límite Crédito (L.)</label>
-            <input type="number" id="cliLimit" value="15000" min="0" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input type="number" id="cliLimit" value="15000" min="0" class="w-full px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
           </div>
         </div>
-        <div class="pt-3 flex justify-end gap-2 border-t border-stone-200">
+        <div class="pt-3 flex justify-end gap-2 border-t border-[#e7e5e4]">
           <button type="button" onclick="closeModal('clientModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-stone-600">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Guardar Cliente</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white text-xs font-bold">Guardar Cliente</button>
         </div>
       </form>
     </div>
@@ -985,30 +1007,30 @@
   <!-- Modal Abono Cliente -->
   <div id="abonoModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl overflow-hidden">
-      <div class="p-4 bg-emerald-900 text-white flex items-center justify-between">
+      <div class="p-4 bg-[#166534] text-white flex items-center justify-between">
         <h3 class="font-bold text-base">Registrar Abono a Cuenta</h3>
-        <button onclick="closeModal('abonoModal')" class="text-emerald-200 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('abonoModal')" class="text-green-100 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form onsubmit="processAbono(event)" class="p-5 space-y-4">
         <input type="hidden" id="abonoClientId" />
-        <div class="p-3 rounded-xl bg-stone-100 text-xs">
+        <div class="p-3 rounded-xl bg-[#f5f5f4] text-xs">
           <p id="abonoClientInfo" class="font-bold text-stone-800"></p>
-          <p id="abonoDebtInfo" class="text-rose-700 font-semibold mt-0.5"></p>
+          <p id="abonoDebtInfo" class="text-red-600 font-semibold mt-0.5"></p>
         </div>
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">Monto del Abono (L.) *</label>
-          <input type="number" step="0.01" id="abonoAmount" required min="1" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-base font-extrabold" />
+          <input type="number" step="0.01" id="abonoAmount" required min="1" class="w-full px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-base font-extrabold" />
         </div>
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">Forma de Pago</label>
-          <select id="abonoMethod" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+          <select id="abonoMethod" class="w-full px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm bg-white">
             <option value="Efectivo">Efectivo (Ingresa a Caja)</option>
             <option value="Transferencia">Transferencia Bancaria</option>
           </select>
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeModal('abonoModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-stone-600">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Aplicar Abono</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white text-xs font-bold">Aplicar Abono</button>
         </div>
       </form>
     </div>
@@ -1017,19 +1039,19 @@
   <!-- Modal Egreso de Caja -->
   <div id="expenseModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
-      <div class="p-4 bg-rose-800 text-white flex items-center justify-between">
+      <div class="p-4 bg-red-600 text-white flex items-center justify-between">
         <h3 class="font-bold text-base">Registrar Egreso / Gasto de Caja</h3>
-        <button onclick="closeModal('expenseModal')" class="text-rose-200 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('expenseModal')" class="text-red-100 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form onsubmit="saveExpense(event)" class="p-5 space-y-4">
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">Motivo / Concepto *</label>
-          <input type="text" id="expConcept" required placeholder="Ej. Flete descarga concentrado, viáticos..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          <input type="text" id="expConcept" required placeholder="Ej. Flete descarga concentrado, viáticos..." class="w-full px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Categoría</label>
-            <select id="expCat" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+            <select id="expCat" class="w-full px-3 py-2 rounded-xl border border-[#e7e5e4] text-sm bg-white">
               <option value="Fletes y Descarga">Fletes y Descarga</option>
               <option value="Pago Proveedor">Pago Proveedor</option>
               <option value="Servicios / Local">Servicios / Local</option>
@@ -1038,12 +1060,12 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">Monto (L.) *</label>
-            <input type="number" step="0.01" id="expAmount" required min="1" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-bold" />
+            <input type="number" step="0.01" id="expAmount" required min="1" class="w-full px-3.5 py-2 rounded-xl border border-[#e7e5e4] text-sm font-bold" />
           </div>
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeModal('expenseModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-stone-600">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold">Registrar Egreso</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">Registrar Egreso</button>
         </div>
       </form>
     </div>
@@ -1052,18 +1074,18 @@
   <!-- Modal Apertura Caja -->
   <div id="openCajaModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl overflow-hidden">
-      <div class="p-4 bg-emerald-950 text-white flex items-center justify-between">
+      <div class="p-4 bg-[#166534] text-white flex items-center justify-between">
         <h3 class="font-bold text-base">Abrir Turno de Caja</h3>
-        <button onclick="closeModal('openCajaModal')" class="text-emerald-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('openCajaModal')" class="text-green-100 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form onsubmit="processOpenCaja(event)" class="p-5 space-y-4">
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">Fondo Inicial en Gaveta (L.) *</label>
-          <input type="number" step="0.01" id="openCajaAmount" required min="0" value="2500" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-lg font-extrabold" />
+          <input type="number" step="0.01" id="openCajaAmount" required min="0" value="2500" class="w-full px-3.5 py-2.5 rounded-xl border border-[#e7e5e4] text-lg font-extrabold" />
         </div>
         <div class="flex justify-end gap-2">
           <button type="button" onclick="closeModal('openCajaModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-stone-600">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Abrir Caja</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white text-xs font-bold">Abrir Caja</button>
         </div>
       </form>
     </div>
@@ -1075,8 +1097,8 @@
       <h3 id="confirmTitle" class="font-extrabold text-base text-stone-800">¿Confirmar acción?</h3>
       <p id="confirmDesc" class="text-xs text-stone-600"></p>
       <div class="flex gap-3 pt-2">
-        <button onclick="closeModal('confirmModal')" class="flex-1 py-2.5 rounded-xl border border-stone-300 text-xs font-bold text-stone-700">Cancelar</button>
-        <button id="confirmOkBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Confirmar</button>
+        <button onclick="closeModal('confirmModal')" class="flex-1 py-2.5 rounded-xl border border-[#e7e5e4] text-xs font-bold text-stone-700">Cancelar</button>
+        <button id="confirmOkBtn" class="flex-1 py-2.5 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white text-xs font-bold">Confirmar</button>
       </div>
     </div>
   </div>
@@ -1219,8 +1241,8 @@
     let posCart = [];
     let posPaymentMethod = 'Efectivo';
     let posCatFilter = 'ALL';
+    let posCatalogVisible = false;
     let webOrderCart = [];
-    let charts = { vc: null, cat: null };
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1256,11 +1278,11 @@
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         if (btn.dataset.nav === viewId) {
-          btn.className = 'nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-800 text-white shadow-xs';
+          btn.className = 'nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-[#14532d] text-white border-l-4 border-[#f59e0b] shadow-xs';
         } else if (btn.dataset.nav === 'catalogo') {
-          btn.className = 'nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 mt-2';
+          btn.className = 'nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-bold transition bg-[#d97706] text-white hover:bg-amber-600 shadow-xs mt-3';
         } else {
-          btn.className = 'nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-900/70';
+          btn.className = 'nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-stone-100 hover:bg-[#14532d]';
         }
       });
 
@@ -1291,7 +1313,7 @@
 
     function showToast(msg, type = 'success') {
       const box = document.getElementById('toastBox');
-      const bg = type === 'error' ? 'bg-rose-800 border-rose-600' : type === 'warning' ? 'bg-amber-700 border-amber-500' : 'bg-emerald-900 border-emerald-700';
+      const bg = type === 'error' ? 'bg-red-600 border-red-500' : type === 'warning' ? 'bg-[#d97706] border-amber-400' : 'bg-[#166534] border-[#14532d]';
       const el = document.createElement('div');
       el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-white text-xs sm:text-sm font-semibold shadow-lg ${bg}`;
       el.textContent = msg;
@@ -1346,16 +1368,16 @@
       }
 
       document.getElementById('dashVentasBody').innerHTML = [...state.sales].reverse().slice(0, 6).map(s => `
-        <tr class="hover:bg-stone-50">
+        <tr class="hover:bg-[#f5f5f4]">
           <td class="py-2.5 px-2 font-mono font-bold text-stone-700">${s.id}</td>
           <td class="py-2.5 px-2">
             <p class="font-semibold text-stone-800">${s.clientName}</p>
             <p class="text-[11px] font-mono text-stone-500">${s.clientDni || '0000-0000-00000'}</p>
           </td>
-          <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-stone-100 text-stone-700 text-xs">${s.paymentMethod}</span></td>
-          <td class="py-2.5 px-2 text-right font-bold text-emerald-800">${fmtMoney(s.total)}</td>
+          <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-[#f5f5f4] text-stone-700 text-xs">${s.paymentMethod}</span></td>
+          <td class="py-2.5 px-2 text-right font-bold text-[#166534]">${fmtMoney(s.total)}</td>
           <td class="py-2.5 px-2 text-center">
-            <button onclick="openSaleReceipt('${s.id}')" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs font-bold">Ver</button>
+            <button onclick="openSaleReceipt('${s.id}')" class="px-2.5 py-1 rounded-lg bg-green-50 text-[#166534] border border-green-200 hover:bg-green-100 text-xs font-bold">Ver</button>
           </td>
         </tr>
       `).join('');
@@ -1364,71 +1386,152 @@
       alertsEl.innerHTML = alerts.length === 0
         ? `<p class="text-xs text-stone-400 text-center py-6">Sin alertas pendientes.</p>`
         : alerts.slice(0, 6).map(a => `
-          <div class="p-3 rounded-xl border ${a.kind === 'STOCK' ? 'bg-rose-50/70 border-rose-200' : 'bg-amber-50/70 border-amber-200'} flex items-center justify-between gap-2">
+          <div class="p-3 rounded-xl border ${a.kind === 'STOCK' ? 'bg-red-50/70 border-red-200' : 'bg-[#fef3c7]/70 border-amber-200'} flex items-center justify-between gap-2">
             <div class="min-w-0">
               <p class="text-xs font-bold text-stone-800 truncate">${a.prod.name}</p>
-              <p class="text-[11px] ${a.kind === 'STOCK' ? 'text-rose-700' : 'text-amber-700'} font-semibold">${a.text}</p>
+              <p class="text-[11px] ${a.kind === 'STOCK' ? 'text-red-600' : 'text-amber-800'} font-semibold">${a.text}</p>
             </div>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${a.kind === 'STOCK' ? 'bg-rose-200 text-rose-900' : 'bg-amber-200 text-amber-900'} flex-shrink-0">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${a.kind === 'STOCK' ? 'bg-red-100 text-red-700' : 'bg-[#fef3c7] text-amber-800'} flex-shrink-0">
               ${a.kind === 'STOCK' ? 'Stock' : 'Lote'}
             </span>
           </div>
         `).join('');
 
-      renderCharts();
+      renderCSSCharts();
     }
 
-    function renderCharts() {
-      const labels = [], vData = [], cData = [];
+    function renderCSSCharts() {
+      const days = [];
+      let maxVal = 1000;
       for (let i = 6; i >= 0; i--) {
         const d = addDaysISO(-i);
-        labels.push(d.slice(5));
-        vData.push(state.sales.filter(s => s.date === d).reduce((sum, x) => sum + x.total, 0));
-        cData.push(state.purchases.filter(p => p.date === d).reduce((sum, x) => sum + x.total, 0));
+        const v = state.sales.filter(s => s.date === d).reduce((sum, x) => sum + x.total, 0);
+        const c = state.purchases.filter(p => p.date === d).reduce((sum, x) => sum + x.total, 0);
+        maxVal = Math.max(maxVal, v, c);
+        days.push({ label: d.slice(5), v, c });
       }
 
-      const ctx1 = document.getElementById('chartVentasCompras').getContext('2d');
-      if (charts.vc) charts.vc.destroy();
-      charts.vc = new Chart(ctx1, {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [
-            { label: 'Ventas (L.)', data: vData, backgroundColor: '#166534', borderRadius: 6 },
-            { label: 'Compras (L.)', data: cData, backgroundColor: '#d97706', borderRadius: 6 }
-          ]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-      });
+      document.getElementById('cssBarChart').innerHTML = days.map(d => {
+        const vh = Math.max(4, Math.round((d.v / maxVal) * 100));
+        const ch = Math.max(4, Math.round((d.c / maxVal) * 100));
+        return `
+          <div class="h-full flex items-end justify-center gap-1.5">
+            <div title="Ventas: ${fmtMoney(d.v)}" class="w-3 sm:w-4 bg-[#166534] rounded-t-md transition-all" style="height:${vh}%"></div>
+            <div title="Compras: ${fmtMoney(d.c)}" class="w-3 sm:w-4 bg-[#d97706] rounded-t-md transition-all" style="height:${ch}%"></div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cssBarLabels').innerHTML = days.map(d => `<span>${d.label}</span>`).join('');
 
       const catTotals = {};
-      state.products.forEach(p => { catTotals[p.category] = (catTotals[p.category] || 0) + (p.stock * p.cost); });
-      const ctx2 = document.getElementById('chartCategorias').getContext('2d');
-      if (charts.cat) charts.cat.destroy();
-      charts.cat = new Chart(ctx2, {
-        type: 'doughnut',
-        data: {
-          labels: Object.keys(catTotals),
-          datasets: [{
-            data: Object.values(catTotals),
-            backgroundColor: ['#14532d', '#15803d', '#22c55e', '#d97706', '#78716c', '#a8a29e']
-          }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 11 } } } } }
+      let totalInv = 0;
+      state.products.forEach(p => {
+        const val = p.stock * p.cost;
+        catTotals[p.category] = (catTotals[p.category] || 0) + val;
+        totalInv += val;
       });
+
+      const barColors = ['bg-[#166534]', 'bg-[#15803d]', 'bg-[#d97706]', 'bg-amber-500', 'bg-stone-600', 'bg-stone-400'];
+      document.getElementById('cssCategoryChart').innerHTML = Object.entries(catTotals)
+        .sort((a, b) => b[1] - a[1])
+        .map(([cat, val], idx) => {
+          const pct = totalInv > 0 ? Math.round((val / totalInv) * 100) : 0;
+          return `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-stone-700">${cat}</span>
+                <span class="text-stone-800 font-bold">${fmtMoney(val)} (${pct}%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#f5f5f4] rounded-full overflow-hidden border border-[#e7e5e4]">
+                <div class="${barColors[idx % barColors.length]} h-full rounded-full" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
     }
 
     // --- 2. FACTURACIÓN / POS ---
+    function togglePOSCatalog() {
+      posCatalogVisible = !posCatalogVisible;
+      const box = document.getElementById('posCatalogCollapsible');
+      const label = document.getElementById('posCatalogToggleLabel');
+      if (posCatalogVisible) {
+        box.classList.remove('hidden');
+        label.textContent = 'Ocultar Catálogo de Productos';
+        renderPOSProducts();
+      } else {
+        box.classList.add('hidden');
+        label.textContent = 'Ver / Ocultar Catálogo de Productos';
+      }
+      lucide.createIcons();
+    }
+
+    function renderQuickProductSelect() {
+      const sel = document.getElementById('posQuickProductSelect');
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = state.products.map(p => {
+        const disabled = p.stock <= 0 ? 'disabled' : '';
+        const stockTxt = p.stock <= 0 ? 'AGOTADO' : `${p.stock} ${p.unit}`;
+        return `<option value="${p.id}" ${disabled}>[${p.sku}] ${p.name} — ${fmtMoney(p.price)} (${stockTxt})</option>`;
+      }).join('');
+      if (prev && state.products.some(p => p.id === prev && p.stock > 0)) {
+        sel.value = prev;
+      }
+    }
+
+    function addQuickProductToCart() {
+      const sel = document.getElementById('posQuickProductSelect');
+      const qtyInput = document.getElementById('posQuickQty');
+      const prodId = sel.value;
+      const qty = Math.max(1, parseInt(qtyInput.value || '1', 10));
+      const prod = state.products.find(p => p.id === prodId);
+
+      if (!prod || prod.stock <= 0) {
+        showToast('Seleccione un producto con existencia disponible', 'warning');
+        return;
+      }
+
+      const existing = posCart.find(i => i.productId === prodId);
+      const currentQty = existing ? existing.qty : 0;
+      if (currentQty + qty > prod.stock) {
+        showToast(`Stock máximo disponible: ${prod.stock} ${prod.unit}`, 'warning');
+        return;
+      }
+
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        posCart.push({ productId: prod.id, name: prod.name, price: prod.price, cost: prod.cost, unit: prod.unit, maxStock: prod.stock, qty });
+      }
+
+      qtyInput.value = '1';
+      renderPOSCart();
+      showToast(`Agregado: ${qty} ${prod.unit} de ${prod.name}`);
+    }
+
     function renderPOS() {
       const cats = ['ALL', 'Semillas', 'Fertilizantes', 'Agroquímicos', 'Alimentos Balanceados', 'Veterinaria', 'Herramientas'];
       document.getElementById('posCategoryPills').innerHTML = cats.map(c => `
-        <button type="button" onclick="setPOSCat('${c}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${posCatFilter === c ? 'bg-emerald-800 text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200'}">
+        <button type="button" onclick="setPOSCat('${c}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${posCatFilter === c ? 'bg-[#166534] text-white shadow-xs' : 'bg-[#f5f5f4] text-stone-700 hover:bg-[#e7e5e4]'}">
           ${c === 'ALL' ? 'Todos' : c}
         </button>
       `).join('');
 
+      const box = document.getElementById('posCatalogCollapsible');
+      const label = document.getElementById('posCatalogToggleLabel');
+      if (posCatalogVisible) {
+        box.classList.remove('hidden');
+        label.textContent = 'Ocultar Catálogo de Productos';
+        renderPOSProducts();
+      } else {
+        box.classList.add('hidden');
+        label.textContent = 'Ver / Ocultar Catálogo de Productos';
+      }
+
       filterPOSClients();
-      renderPOSProducts();
+      renderQuickProductSelect();
       renderPOSCart();
     }
 
@@ -1456,7 +1559,6 @@
           <option value="${c.id}">[${c.dni}] ${c.name} ${c.debt > 0 ? `(Saldo: ${fmtMoney(c.debt)})` : ''}</option>
         `).join('');
 
-        // Selección automática si coincide exactamente el DNI
         const exactDni = matches.find(c => (c.dni || '').toLowerCase().replace(/-/g, '') === q && q.length >= 4);
         if (exactDni) {
           select.value = exactDni.id;
@@ -1500,18 +1602,18 @@
       document.getElementById('posProductsGrid').innerHTML = filtered.map(p => {
         const noStock = p.stock <= 0;
         return `
-          <div onclick="${noStock ? '' : `addToPOSCart('${p.id}')`}" class="bg-white p-4 rounded-2xl border ${noStock ? 'border-stone-200 opacity-55 cursor-not-allowed' : 'border-stone-200 hover:border-emerald-700 hover:shadow-sm cursor-pointer'} transition flex flex-col justify-between">
+          <div onclick="${noStock ? '' : `addToPOSCart('${p.id}')`}" class="bg-white p-4 rounded-2xl border ${noStock ? 'border-[#e7e5e4] opacity-55 cursor-not-allowed' : 'border-[#e7e5e4] hover:border-[#166534] hover:shadow-sm cursor-pointer'} transition flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="px-2 py-0.5 rounded bg-stone-100 text-stone-700 font-mono text-[11px] font-bold">${p.sku}</span>
-                <span class="text-xs font-bold ${p.stock <= p.minStock ? 'text-rose-700' : 'text-emerald-800'}">${p.stock} ${p.unit}</span>
+                <span class="px-2 py-0.5 rounded bg-[#f5f5f4] text-stone-700 font-mono text-[11px] font-bold">${p.sku}</span>
+                <span class="text-xs font-bold ${p.stock <= p.minStock ? 'text-[#d97706]' : 'text-[#166534]'}">${p.stock} ${p.unit}</span>
               </div>
               <h4 class="font-bold text-sm text-stone-800 leading-snug">${p.name}</h4>
               <p class="text-[11px] text-stone-500 mt-1">${p.category}</p>
             </div>
             <div class="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between">
-              <span class="font-black text-base text-emerald-800">${fmtMoney(p.price)}</span>
-              <span class="w-7 h-7 rounded-lg bg-emerald-800 text-white flex items-center justify-center font-bold text-sm">+</span>
+              <span class="font-black text-base text-[#166534]">${fmtMoney(p.price)}</span>
+              <span class="w-7 h-7 rounded-lg bg-[#166534] text-white flex items-center justify-center font-bold text-sm">+</span>
             </div>
           </div>
         `;
@@ -1560,7 +1662,7 @@
       document.getElementById('posCartItemsCount').textContent = `${totalUnits} ${totalUnits === 1 ? 'artículo' : 'artículos'}`;
 
       if (posCart.length === 0) {
-        el.innerHTML = `<p class="py-6 text-center text-xs text-stone-400">Seleccione insumos del catálogo para agregarlos a la factura.</p>`;
+        el.innerHTML = `<p class="py-6 text-center text-xs text-stone-400">Use la selección rápida de arriba o abra el catálogo para agregar productos a la factura.</p>`;
       } else {
         el.innerHTML = posCart.map(i => `
           <div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-2">
@@ -1572,12 +1674,18 @@
               <button type="button" onclick="changePOSQty('${i.productId}', -1)" class="w-6 h-6 rounded-lg bg-stone-200 hover:bg-stone-300 font-bold text-xs">-</button>
               <span class="w-6 text-center text-xs font-bold">${i.qty}</span>
               <button type="button" onclick="changePOSQty('${i.productId}', 1)" class="w-6 h-6 rounded-lg bg-stone-200 hover:bg-stone-300 font-bold text-xs">+</button>
+              <button type="button" onclick="removePOSItem('${i.productId}')" title="Eliminar ítem" class="ml-1 w-6 h-6 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs">✕</button>
             </div>
             <span class="text-xs font-extrabold text-stone-800 text-right w-20 flex-shrink-0">${fmtMoney(i.price * i.qty)}</span>
           </div>
         `).join('');
       }
       updatePOSTotals();
+    }
+
+    function removePOSItem(prodId) {
+      posCart = posCart.filter(i => i.productId !== prodId);
+      renderPOSCart();
     }
 
     function getPOSTotals() {
@@ -1607,9 +1715,9 @@
       posPaymentMethod = method;
       document.querySelectorAll('.pay-method-btn').forEach(btn => {
         if (btn.dataset.pay === method) {
-          btn.className = 'pay-method-btn py-2.5 px-2 rounded-xl border-2 border-emerald-800 bg-emerald-50 text-emerald-950 text-xs font-bold text-center transition';
+          btn.className = 'pay-method-btn py-2.5 px-2 rounded-xl border-2 border-[#166534] bg-green-50 text-[#166534] text-xs font-bold text-center transition';
         } else {
-          btn.className = 'pay-method-btn py-2.5 px-2 rounded-xl border border-stone-300 bg-white text-stone-700 text-xs font-semibold text-center transition';
+          btn.className = 'pay-method-btn py-2.5 px-2 rounded-xl border border-[#e7e5e4] bg-white text-stone-700 text-xs font-semibold text-center transition';
         }
       });
       const cashBox = document.getElementById('posCashCalcBox');
@@ -1755,35 +1863,35 @@
       document.getElementById('inventoryTableBody').innerHTML = filtered.map(p => {
         const low = p.stock <= p.minStock;
         const dExp = daysToExpiry(p.expiry);
-        const rotLabel = p.soldCount >= 60 ? ['Alta Rotación', 'bg-emerald-100 text-emerald-900'] : p.soldCount >= 20 ? ['Media', 'bg-stone-200 text-stone-800'] : ['Baja Rotación', 'bg-amber-100 text-amber-900'];
+        const rotLabel = p.soldCount >= 60 ? ['Alta Rotación', 'bg-green-100 text-[#166534]'] : p.soldCount >= 20 ? ['Media', 'bg-[#e7e5e4] text-stone-800'] : ['Baja Rotación', 'bg-[#fef3c7] text-amber-800'];
 
         return `
-          <tr class="hover:bg-stone-50">
+          <tr class="hover:bg-[#f5f5f4]">
             <td class="py-3 px-4">
-              <span class="px-2 py-0.5 rounded bg-stone-100 font-mono text-[11px] font-bold text-stone-700">${p.sku}</span>
+              <span class="px-2 py-0.5 rounded bg-[#f5f5f4] font-mono text-[11px] font-bold text-stone-700">${p.sku}</span>
               <p class="font-bold text-stone-800 mt-1">${p.name}</p>
             </td>
             <td class="py-3 px-4 text-xs font-medium text-stone-600">${p.category}</td>
             <td class="py-3 px-4 text-right">
-              <span class="font-extrabold ${low ? 'text-rose-700' : 'text-stone-800'}">${p.stock}</span>
+              <span class="font-extrabold ${low ? 'text-[#d97706]' : 'text-stone-800'}">${p.stock}</span>
               <span class="text-xs text-stone-500">${p.unit}</span>
-              ${low ? `<span class="block text-[10px] font-bold text-rose-600">Mín: ${p.minStock}</span>` : ''}
+              ${low ? `<span class="block text-[10px] font-bold text-[#d97706]">Mín: ${p.minStock}</span>` : ''}
             </td>
             <td class="py-3 px-4 text-right">
-              <p class="font-bold text-emerald-800">${fmtMoney(p.price)}</p>
+              <p class="font-bold text-[#166534]">${fmtMoney(p.price)}</p>
               <p class="text-[11px] text-stone-400">Costo: ${fmtMoney(p.cost)}</p>
             </td>
             <td class="py-3 px-4 text-xs">
               <p class="font-semibold text-stone-700">${p.batch || 'N/A'}</p>
-              <p class="${dExp <= 60 ? 'text-amber-700 font-bold' : 'text-stone-400'}">${p.expiry || 'No vence'}</p>
+              <p class="${dExp <= 60 ? 'text-[#d97706] font-bold' : 'text-stone-400'}">${p.expiry || 'No vence'}</p>
             </td>
             <td class="py-3 px-4">
               <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${rotLabel[1]}">${rotLabel[0]}</span>
               <span class="block text-[10px] text-stone-400 mt-0.5">${p.soldCount} vendidos</span>
             </td>
             <td class="py-3 px-4 text-center">
-              <button onclick="editProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-emerald-100 text-stone-700 hover:text-emerald-900 text-xs font-bold mr-1">Editar</button>
-              <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Borrar</button>
+              <button onclick="editProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-[#f5f5f4] hover:bg-green-100 text-stone-700 hover:text-[#166534] text-xs font-bold mr-1">Editar</button>
+              <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">Borrar</button>
             </td>
           </tr>
         `;
@@ -1925,18 +2033,18 @@
 
       if (cr.isOpen) {
         sbBadge.textContent = 'Abierta';
-        sbBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300';
+        sbBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#d97706] text-white';
         sbMonto.textContent = fmtMoney(m.expected);
-        hdBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span><span>Caja Abierta</span>`;
-        hdBadge.className = 'px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-300 text-xs font-bold flex items-center gap-1.5';
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0';
+        hdBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#166534] animate-pulse"></span><span>Caja Abierta</span>`;
+        hdBadge.className = 'px-3 py-1.5 rounded-xl bg-green-50 text-[#166534] border border-green-200 text-xs font-bold flex items-center gap-1.5';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-[#f59e0b] flex-shrink-0';
       } else {
         sbBadge.textContent = 'Cerrada';
-        sbBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300';
+        sbBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-600 text-white';
         sbMonto.textContent = 'L. 0.00';
-        hdBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-600"></span><span>Caja Cerrada</span>`;
-        hdBadge.className = 'px-3 py-1.5 rounded-xl bg-rose-50 text-rose-900 border border-rose-300 text-xs font-bold flex items-center gap-1.5';
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 flex-shrink-0';
+        hdBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-600"></span><span>Caja Cerrada</span>`;
+        hdBadge.className = 'px-3 py-1.5 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold flex items-center gap-1.5';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500 flex-shrink-0';
       }
     }
 
@@ -1947,7 +2055,7 @@
       if (cr.isOpen) {
         document.getElementById('cajaBannerTitle').textContent = `Turno de Caja Activo — ${state.company.name}`;
         document.getElementById('cajaBannerBadge').textContent = 'ABIERTA';
-        document.getElementById('cajaBannerBadge').className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900';
+        document.getElementById('cajaBannerBadge').className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-[#166534]';
         document.getElementById('cajaBannerSub').textContent = `Apertura: ${cr.openedAt} • Fondo base: ${fmtMoney(cr.initialAmount)}`;
         document.getElementById('btnAddExpense').classList.remove('hidden');
         document.getElementById('btnCloseCaja').classList.remove('hidden');
@@ -1955,7 +2063,7 @@
       } else {
         document.getElementById('cajaBannerTitle').textContent = `Caja Cerrada — ${state.company.name}`;
         document.getElementById('cajaBannerBadge').textContent = 'CERRADA';
-        document.getElementById('cajaBannerBadge').className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-900';
+        document.getElementById('cajaBannerBadge').className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700';
         document.getElementById('cajaBannerSub').textContent = 'Abra un nuevo turno para operar en facturación';
         document.getElementById('btnAddExpense').classList.add('hidden');
         document.getElementById('btnCloseCaja').classList.add('hidden');
@@ -1981,20 +2089,20 @@
               <p class="text-xs font-bold text-stone-800">${e.concept}</p>
               <p class="text-[11px] text-stone-500">${e.time} • ${e.category}</p>
             </div>
-            <span class="text-xs font-extrabold text-rose-700">- ${fmtMoney(e.amount)}</span>
+            <span class="text-xs font-extrabold text-red-600">- ${fmtMoney(e.amount)}</span>
           </div>
         `).join('');
 
       document.getElementById('cajaHistoryBody').innerHTML = cr.history.map(h => `
-        <tr class="hover:bg-stone-50">
+        <tr class="hover:bg-[#f5f5f4]">
           <td class="py-2.5 px-3 font-bold text-stone-700">${h.date}</td>
           <td class="py-2.5 px-3 text-right">${fmtMoney(h.expected)}</td>
           <td class="py-2.5 px-3 text-right font-bold">${fmtMoney(h.counted)}</td>
-          <td class="py-2.5 px-3 text-right font-extrabold ${h.diff < 0 ? 'text-rose-700' : h.diff > 0 ? 'text-emerald-700' : 'text-stone-700'}">
+          <td class="py-2.5 px-3 text-right font-extrabold ${h.diff < 0 ? 'text-red-600' : h.diff > 0 ? 'text-[#166534]' : 'text-stone-700'}">
             ${h.diff > 0 ? '+' : ''}${fmtMoney(h.diff)}
           </td>
           <td class="py-2.5 px-3 text-center">
-            <button onclick="openCajaCloseReport('${h.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold">
+            <button onclick="openCajaCloseReport('${h.id}')" class="px-2.5 py-1 rounded-lg bg-green-50 border border-green-200 hover:bg-green-100 text-[#166534] font-bold">
               Ver / Imprimir
             </button>
           </td>
@@ -2009,20 +2117,20 @@
       const txt = document.getElementById('cajaDiffText');
       if (val === '') {
         txt.textContent = 'L. 0.00';
-        box.className = 'p-3.5 rounded-xl bg-stone-100 flex items-center justify-between';
+        box.className = 'p-3.5 rounded-xl bg-[#f5f5f4] flex items-center justify-between';
         txt.className = 'text-base font-black text-stone-800';
         return;
       }
       const diff = Number(val) - m.expected;
       txt.textContent = (diff > 0 ? '+' : '') + fmtMoney(diff);
       if (Math.abs(diff) < 0.01) {
-        box.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 flex items-center justify-between';
-        txt.className = 'text-base font-black text-emerald-800';
+        box.className = 'p-3.5 rounded-xl bg-green-50 border border-green-300 flex items-center justify-between';
+        txt.className = 'text-base font-black text-[#166534]';
       } else if (diff < 0) {
-        box.className = 'p-3.5 rounded-xl bg-rose-50 border border-rose-300 flex items-center justify-between';
-        txt.className = 'text-base font-black text-rose-700';
+        box.className = 'p-3.5 rounded-xl bg-red-50 border border-red-300 flex items-center justify-between';
+        txt.className = 'text-base font-black text-red-600';
       } else {
-        box.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between';
+        box.className = 'p-3.5 rounded-xl bg-[#fef3c7] border border-amber-300 flex items-center justify-between';
         txt.className = 'text-base font-black text-amber-800';
       }
     }
@@ -2212,11 +2320,11 @@
         const avail = p.stock > 0;
         const inCart = webOrderCart.find(x => x.id === p.id);
         return `
-          <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-xs flex flex-col justify-between space-y-3">
+          <div class="bg-white rounded-2xl border border-[#e7e5e4] p-4 shadow-xs flex flex-col justify-between space-y-3">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-900 text-[11px] font-bold">${p.category}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${avail ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
+                <span class="px-2.5 py-0.5 rounded-lg bg-green-50 text-[#166534] border border-green-200 text-[11px] font-bold">${p.category}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${avail ? 'bg-green-100 text-[#166534]' : 'bg-red-100 text-red-700'}">
                   ${avail ? `Disponible (${p.stock})` : 'Agotado'}
                 </span>
               </div>
@@ -2224,8 +2332,8 @@
               <p class="text-xs text-stone-500 mt-1">Presentación: ${p.unit} • SKU: ${p.sku}</p>
             </div>
             <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
-              <span class="text-lg font-black text-emerald-800">${fmtMoney(p.price)}</span>
-              <button ${!avail ? 'disabled' : ''} onclick="addWebItem('${p.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold ${!avail ? 'bg-stone-200 text-stone-400' : inCart ? 'bg-amber-600 text-white' : 'bg-emerald-800 hover:bg-emerald-900 text-white'}">
+              <span class="text-lg font-black text-[#166534]">${fmtMoney(p.price)}</span>
+              <button ${!avail ? 'disabled' : ''} onclick="addWebItem('${p.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold ${!avail ? 'bg-[#e7e5e4] text-stone-400' : inCart ? 'bg-[#d97706] text-white' : 'bg-[#166534] hover:bg-[#14532d] text-white'}">
                 ${inCart ? `En Lista (${inCart.qty})` : '+ Pedir'}
               </button>
             </div>
@@ -2286,27 +2394,27 @@
         const hasDebt = c.debt > 0;
         const pct = c.creditLimit > 0 ? Math.min(100, Math.round((c.debt / c.creditLimit) * 100)) : 0;
         return `
-          <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs flex flex-col justify-between space-y-4">
+          <div class="bg-white p-5 rounded-2xl border border-[#e7e5e4] shadow-xs flex flex-col justify-between space-y-4">
             <div>
               <div class="flex items-start justify-between gap-2">
                 <div>
-                  <span class="px-2 py-0.5 rounded bg-stone-100 font-mono text-[11px] font-bold text-stone-700">${c.dni || '0000-0000-00000'}</span>
+                  <span class="px-2 py-0.5 rounded bg-[#f5f5f4] font-mono text-[11px] font-bold text-stone-700">${c.dni || '0000-0000-00000'}</span>
                   <h4 class="font-bold text-base text-stone-800 mt-1">${c.name}</h4>
                   <p class="text-xs text-stone-500">${c.farm} • Tel: ${c.phone}</p>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${hasDebt ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'}">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${hasDebt ? 'bg-[#fef3c7] text-amber-800' : 'bg-green-100 text-[#166534]'}">
                   ${hasDebt ? 'Con Saldo' : 'Al Día'}
                 </span>
               </div>
 
               ${c.id !== 'c0' ? `
-                <div class="mt-4 p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5 text-xs">
+                <div class="mt-4 p-3 rounded-xl bg-[#f5f5f4] border border-[#e7e5e4] space-y-1.5 text-xs">
                   <div class="flex justify-between">
                     <span class="text-stone-600">Saldo Pendiente:</span>
-                    <strong class="${hasDebt ? 'text-rose-700' : 'text-stone-800'}">${fmtMoney(c.debt)}</strong>
+                    <strong class="${hasDebt ? 'text-red-600' : 'text-stone-800'}">${fmtMoney(c.debt)}</strong>
                   </div>
-                  <div class="w-full bg-stone-200 h-1.5 rounded-full overflow-hidden">
-                    <div class="bg-emerald-800 h-full" style="width:${pct}%"></div>
+                  <div class="w-full bg-[#e7e5e4] h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-[#166534] h-full" style="width:${pct}%"></div>
                   </div>
                   <div class="flex justify-between text-[11px] text-stone-500">
                     <span>Uso: ${pct}%</span>
@@ -2317,8 +2425,8 @@
             </div>
 
             <div class="flex gap-2">
-              ${c.id !== 'c0' ? `<button onclick="editClient('${c.id}')" class="flex-1 py-2 px-3 rounded-xl border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-50">Editar</button>` : ''}
-              ${hasDebt ? `<button onclick="openAbonoModal('${c.id}')" class="flex-1 py-2 px-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Registrar Abono</button>` : ''}
+              ${c.id !== 'c0' ? `<button onclick="editClient('${c.id}')" class="flex-1 py-2 px-3 rounded-xl border border-[#e7e5e4] text-xs font-bold text-stone-700 hover:bg-[#f5f5f4]">Editar</button>` : ''}
+              ${hasDebt ? `<button onclick="openAbonoModal('${c.id}')" class="flex-1 py-2 px-3 rounded-xl bg-[#166534] hover:bg-[#14532d] text-white text-xs font-bold">Registrar Abono</button>` : ''}
             </div>
           </div>
         `;
@@ -2431,16 +2539,16 @@
       document.getElementById('repMarginText').textContent = `Margen bruto: ${margin}%`;
 
       document.getElementById('repSalesBody').innerHTML = [...sales].reverse().map(s => `
-        <tr class="hover:bg-stone-50">
+        <tr class="hover:bg-[#f5f5f4]">
           <td class="py-3 px-4 font-mono font-bold text-stone-800">${s.id}</td>
           <td class="py-3 px-4 text-stone-500">${s.date} ${s.time}</td>
           <td class="py-3 px-4 font-semibold text-stone-800">${s.clientName}</td>
           <td class="py-3 px-4 font-mono text-stone-600">${s.clientDni || '0000-0000-00000'}</td>
           <td class="py-3 px-4">${s.paymentMethod}</td>
           <td class="py-3 px-4 text-right font-bold">${fmtMoney(s.total)}</td>
-          <td class="py-3 px-4 text-right font-bold text-emerald-800">${fmtMoney(s.profit)}</td>
+          <td class="py-3 px-4 text-right font-bold text-[#166534]">${fmtMoney(s.profit)}</td>
           <td class="py-3 px-4 text-center">
-            <button onclick="openSaleReceipt('${s.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-900 font-bold">Ticket</button>
+            <button onclick="openSaleReceipt('${s.id}')" class="px-2.5 py-1 rounded-lg bg-green-50 border border-green-200 text-[#166534] font-bold">Ticket</button>
           </td>
         </tr>
       `).join('');
