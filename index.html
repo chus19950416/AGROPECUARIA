@@ -177,12 +177,12 @@
                         <span>Configuración Empresa</span>
                     </button>
 
-                    <button onclick="navigate('catalog')" data-nav="catalog" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-amber-100 bg-tierra-800/70 border border-tierra-600/50 hover:bg-tierra-700/80 transition-all mt-3">
+                    <button onclick="navigate('catalog')" data-nav="catalog" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-amber-100 bg-amber-600/80 border border-amber-500/50 hover:bg-amber-600 transition-all mt-3">
                         <div class="flex items-center gap-3">
-                            <i data-lucide="store" class="w-5 h-5 text-amber-300"></i>
+                            <i data-lucide="store" class="w-5 h-5 text-amber-200"></i>
                             <span>Agrovalle Online</span>
                         </div>
-                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-amber-300"></i>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-amber-200"></i>
                     </button>
                 </nav>
             </div>
@@ -446,19 +446,19 @@
                         <!-- Carrito Lateral Interactivo (5 cols) -->
                         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-md flex flex-col sticky top-0">
                             <div class="p-4 border-b border-slate-100 bg-agro-900 text-white rounded-t-2xl flex items-center justify-between">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="shopping-bag" class="w-5 h-5 text-agro-300"></i>
-                                    <div>
-                                        <h3 class="font-bold text-sm leading-none">Facturación POS</h3>
-                                        <span class="text-[11px] text-agro-300 company-name-text">Agrocomercial del Valle</span>
-                                    </div>
-                                </div>
-                                <button onclick="clearPOSCart()" class="text-xs text-agro-200 hover:text-white underline">Vaciar carrito</button>
-                            </div>
-
-                            <!-- Selección de Cliente con info de crédito -->
+                            <!-- Selección de Cliente con Filtro por Número de Identidad -->
                             <div class="p-4 border-b border-slate-100 bg-slate-50/70 space-y-2">
-                                <label class="block text-xs font-semibold text-slate-600">Cliente / Productor</label>
+                                <div class="flex items-center justify-between">
+                                    <label class="block text-xs font-semibold text-slate-600">Cliente / Productor</label>
+                                    <span id="posClientMatchBadge" class="text-[10px] font-bold text-agro-700"></span>
+                                </div>
+                                <div class="relative">
+                                    <i data-lucide="id-card" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                    <input type="text" id="posClientSearch" oninput="filterPOSClients()" placeholder="Filtrar por N° Identidad (DNI/RTN) o nombre..." class="w-full pl-8 pr-7 py-1.5 rounded-xl border border-slate-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-agro-600">
+                                    <button type="button" id="btnClearClientSearch" onclick="clearPOSClientSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
                                 <div class="flex gap-2">
                                     <select id="posClientSelect" onchange="updatePOSClientInfo()" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-agro-600">
                                         <!-- Dinámico -->
@@ -467,7 +467,7 @@
                                         <i data-lucide="user-plus" class="w-4 h-4"></i>
                                     </button>
                                 </div>
-                                <div id="posClientCreditInfo" class="hidden text-[11px] px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-800 border border-blue-100 flex justify-between">
+                                <div id="posClientCreditInfo" class="hidden text-[11px] px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-800 border border-blue-100 flex flex-wrap justify-between gap-1">
                                     <!-- Dinámico -->
                                 </div>
                             </div>
@@ -973,6 +973,10 @@
                         <strong id="recClientName"></strong>
                     </div>
                     <div class="flex justify-between">
+                        <span>IDENTIDAD / RTN:</span>
+                        <span id="recClientRtn">0000-0000-00000</span>
+                    </div>
+                    <div class="flex justify-between">
                         <span>MÉTODO PAGO:</span>
                         <span id="recPaymentMethod"></span>
                     </div>
@@ -1300,21 +1304,17 @@
                 <div class="pt-3 flex justify-end gap-2 border-t border-slate-100">
                     <button type="button" onclick="closeModal('restockModal')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancelar</button>
                     <button type="submit" class="px-5 py-2 rounded-xl bg-tierra-700 hover:bg-tierra-800 text-white text-sm font-bold">Registrar Ingreso</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- 5. Modal Registrar Productor / Finca -->
+    <!-- 5. Modal Registrar / Editar Productor / Finca -->
     <div id="clientModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
             <div class="p-5 bg-agro-900 text-white flex items-center justify-between">
-                <h3 class="font-bold text-lg">Registrar Productor / Finca</h3>
+                <h3 id="clientModalTitle" class="font-bold text-lg">Registrar Productor / Finca</h3>
                 <button onclick="closeModal('clientModal')" class="text-agro-300 hover:text-white">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <form onsubmit="saveClient(event)" class="p-5 space-y-4">
+                <input type="hidden" id="cliId">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Nombre Completo *</label>
                     <input type="text" id="cliName" required placeholder="Ej. Don Carlos Mendoza" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
@@ -1325,8 +1325,8 @@
                         <input type="text" id="cliFarm" placeholder="Ej. Hacienda Santa Rosa" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">RTN / DNI</label>
-                        <input type="text" id="cliRtn" placeholder="Ej. 0615-1980-00123" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">N° Identidad / RTN *</label>
+                        <input type="text" id="cliRtn" required placeholder="Ej. 0615-1980-00123" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-mono">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
@@ -1338,6 +1338,10 @@
                         <label class="block text-xs font-bold text-slate-700 mb-1">Límite Crédito (L.)</label>
                         <input type="number" id="cliLimit" value="15000" min="0" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
                     </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Dirección / Aldea</label>
+                    <input type="text" id="cliAddress" placeholder="Ej. Aldea El Espino, San Marcos de Colón" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
                 </div>
                 <div class="pt-3 flex justify-end gap-2 border-t border-slate-100">
                     <button type="button" onclick="closeModal('clientModal')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancelar</button>
@@ -1861,8 +1865,8 @@
                 data: {
                     labels,
                     datasets: [
-                        { label: 'Ventas (L.)', data: salesData, backgroundColor: '#166534', borderRadius: 6 },
-                        { label: 'Compras Bodega (L.)', data: purchasesData, backgroundColor: '#b08b61', borderRadius: 6 }
+                        { label: 'Ventas (L.)', data: salesData, backgroundColor: '#15803d', borderRadius: 6 },
+                        { label: 'Compras Bodega (L.)', data: purchasesData, backgroundColor: '#d97706', borderRadius: 6 }
                     ]
                 },
                 options: {
@@ -2096,16 +2100,72 @@
                 </button>
             `).join('');
 
-            const select = document.getElementById('posClientSelect');
-            const prevVal = select.value;
-            select.innerHTML = state.clients.map(c => `
-                <option value="${c.id}">${c.name} ${c.id !== 'c0' ? `(Disp: ${formatMoney(Math.max(0, c.creditLimit - c.debt))})` : ''}</option>
-            `).join('');
-            if (prevVal && state.clients.some(c => c.id === prevVal)) select.value = prevVal;
-
-            updatePOSClientInfo();
+            filterPOSClients();
             renderPOSProducts();
             renderPOSCart();
+        }
+
+        function filterPOSClients() {
+            const searchInput = document.getElementById('posClientSearch');
+            const clearBtn = document.getElementById('btnClearClientSearch');
+            const badge = document.getElementById('posClientMatchBadge');
+            const select = document.getElementById('posClientSelect');
+
+            const rawQuery = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            const cleanQuery = rawQuery.replace(/[-\s]/g, '');
+
+            if (clearBtn) {
+                if (rawQuery.length > 0) clearBtn.classList.remove('hidden');
+                else clearBtn.classList.add('hidden');
+            }
+
+            const prevVal = select.value;
+            const filtered = state.clients.filter(c => {
+                if (!rawQuery) return true;
+                const rtnClean = (c.rtn || '').toLowerCase().replace(/[-\s]/g, '');
+                const nameMatch = c.name.toLowerCase().includes(rawQuery);
+                const farmMatch = (c.farm || '').toLowerCase().includes(rawQuery);
+                const rtnMatch = (c.rtn || '').toLowerCase().includes(rawQuery) || (cleanQuery && rtnClean.includes(cleanQuery));
+                return nameMatch || farmMatch || rtnMatch;
+            });
+
+            if (filtered.length === 0) {
+                select.innerHTML = `<option value="">Sin coincidencias para "${searchInput.value}"</option>`;
+                if (badge) badge.textContent = '0 encontrados';
+                updatePOSClientInfo();
+                return;
+            }
+
+            select.innerHTML = filtered.map(c => `
+                <option value="${c.id}">${c.name}${c.rtn && c.id !== 'c0' ? ` — ID: ${c.rtn}` : ''}</option>
+            `).join('');
+
+            // Selección automática si coincide exactamente con un número de identidad/RTN
+            const exactIdMatch = cleanQuery.length >= 4
+                ? filtered.find(c => (c.rtn || '').toLowerCase().replace(/[-\s]/g, '') === cleanQuery)
+                : null;
+
+            if (exactIdMatch) {
+                select.value = exactIdMatch.id;
+                if (badge) badge.textContent = 'Identidad exacta';
+            } else if (rawQuery) {
+                select.value = filtered[0].id;
+                if (badge) badge.textContent = `${filtered.length} coincidencia(s)`;
+            } else {
+                if (prevVal && filtered.some(c => c.id === prevVal)) select.value = prevVal;
+                if (badge) badge.textContent = '';
+            }
+
+            updatePOSClientInfo();
+        }
+
+        function clearPOSClientSearch() {
+            const input = document.getElementById('posClientSearch');
+            if (input) {
+                input.value = '';
+                filterPOSClients();
+                input.focus();
+            }
         }
 
         function updatePOSClientInfo() {
@@ -2119,8 +2179,9 @@
             const available = Math.max(0, client.creditLimit - client.debt);
             infoBox.classList.remove('hidden');
             infoBox.innerHTML = `
-                <span>Saldo actual: <strong>${formatMoney(client.debt)}</strong></span>
-                <span>Crédito disp.: <strong>${formatMoney(available)}</strong></span>
+                <span>ID/RTN: <strong class="font-mono">${client.rtn || 'N/A'}</strong></span>
+                <span>Saldo: <strong>${formatMoney(client.debt)}</strong></span>
+                <span>Disp.: <strong>${formatMoney(available)}</strong></span>
             `;
         }
 
@@ -2281,6 +2342,10 @@
 
             const clientId = document.getElementById('posClientSelect').value;
             const client = state.clients.find(c => c.id === clientId);
+            if (!client) {
+                showToast('Seleccione un cliente válido para facturar', 'error');
+                return;
+            }
             const { subtotal, tax, total } = getPOSTotals();
             const totalCost = posCart.reduce((sum, i) => sum + (i.cost * i.qty), 0);
 
@@ -2313,6 +2378,7 @@
                 time: now.toTimeString().slice(0, 5),
                 clientId: client.id,
                 clientName: client.name,
+                clientRtn: client.rtn || '0000-0000-00000',
                 paymentMethod: posPaymentMethod,
                 subtotal,
                 tax,
@@ -2336,6 +2402,7 @@
             const sale = state.sales.find(s => s.id === saleId);
             if (!sale) return;
             const c = state.company;
+            const clientObj = state.clients.find(cl => cl.id === sale.clientId);
 
             document.getElementById('recCompanyName').textContent = c.name;
             document.getElementById('recCompanyTagline').textContent = c.tagline || '';
@@ -2346,6 +2413,7 @@
             document.getElementById('recSaleId').textContent = sale.id;
             document.getElementById('recSaleDate').textContent = `${sale.date} ${sale.time}`;
             document.getElementById('recClientName').textContent = sale.clientName;
+            document.getElementById('recClientRtn').textContent = sale.clientRtn || (clientObj && clientObj.rtn) || '0000-0000-00000';
             document.getElementById('recPaymentMethod').textContent = sale.paymentMethod;
 
             document.getElementById('recItemsList').innerHTML = sale.items.map(item => `
@@ -2855,6 +2923,9 @@
                         </div>
 
                         <div class="flex gap-2">
+                            <button onclick="editClient('${c.id}')" title="Editar Productor" class="py-2 px-3 rounded-xl border border-slate-200 hover:bg-agro-50 hover:text-agro-800 text-slate-600 text-xs font-semibold flex items-center justify-center gap-1">
+                                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                            </button>
                             <button onclick="openClientHistoryModal('${c.id}')" class="flex-1 py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1.5">
                                 <i data-lucide="history" class="w-3.5 h-3.5"></i>
                                 <span>Historial</span>
@@ -2900,12 +2971,60 @@
         }
 
         function openClientModal() {
+            document.getElementById('cliId').value = '';
             document.getElementById('cliName').value = '';
             document.getElementById('cliFarm').value = '';
             document.getElementById('cliRtn').value = '';
             document.getElementById('cliPhone').value = '';
             document.getElementById('cliLimit').value = '15000';
+            document.getElementById('cliAddress').value = '';
+            document.getElementById('clientModalTitle').textContent = 'Registrar Productor / Finca';
             openModal('clientModal');
+        }
+
+        function editClient(clientId) {
+            const c = state.clients.find(x => x.id === clientId);
+            if (!c) return;
+            document.getElementById('cliId').value = c.id;
+            document.getElementById('cliName').value = c.name;
+            document.getElementById('cliFarm').value = c.farm || '';
+            document.getElementById('cliRtn').value = c.rtn || '';
+            document.getElementById('cliPhone').value = c.phone || '';
+            document.getElementById('cliLimit').value = c.creditLimit || 0;
+            document.getElementById('cliAddress').value = c.address || '';
+            document.getElementById('clientModalTitle').textContent = 'Editar Productor / Finca';
+            openModal('clientModal');
+        }
+
+        function saveClient(e) {
+            e.preventDefault();
+            const id = document.getElementById('cliId').value;
+            const existing = id ? state.clients.find(x => x.id === id) : null;
+
+            const clientData = {
+                id: id || 'c' + Date.now(),
+                name: document.getElementById('cliName').value.trim(),
+                farm: document.getElementById('cliFarm').value.trim() || 'Productor Independiente',
+                rtn: document.getElementById('cliRtn').value.trim() || 'N/A',
+                phone: document.getElementById('cliPhone').value.trim(),
+                creditLimit: Number(document.getElementById('cliLimit').value),
+                address: document.getElementById('cliAddress').value.trim(),
+                debt: existing ? existing.debt : 0,
+                totalPurchased: existing ? existing.totalPurchased : 0
+            };
+
+            if (existing) {
+                Object.assign(existing, clientData);
+                showToast('Datos del productor actualizados');
+            } else {
+                state.clients.push(clientData);
+                showToast('Productor registrado exitosamente');
+            }
+
+            saveState();
+            closeModal('clientModal');
+            renderClients();
+            if (!document.getElementById('view-pos').classList.contains('hidden')) renderPOS();
         }
 
         function saveClient(e) {
