@@ -1,54 +1,2530 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agrocomercial del Valle | CRM & POS Agropecuario</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agrocomercial del Valle | CRM & POS Agropecuario</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-        html, body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #f5f5f4;
-            color: #1c1917;
-            overflow-x: hidden;
-        }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #f5f5f4; }
-        ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f5f5f4;
+      color: #1c1917;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f5f5f4; }
+    ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
 
-        /* Estilos exclusivos de impresión para Comprobantes y Cierre Detallado */
-        @media print {
-            .no-print { display: none !important; }
-            html, body {
-                background: #ffffff !important;
-                color: #000000 !important;
-                overflow: visible !important;
+    /* Estilos de impresión limpia para Ticket de Venta y Cierre Detallado de Caja */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printArea, #printArea * {
+        visibility: visible !important;
+      }
+      #printArea {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 20px !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        border: none !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-stone-100 text-stone-800 antialiased">
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="min-h-screen flex flex-col lg:flex-row w-full overflow-x-hidden">
+
+    <!-- OVERLAY MÓVIL -->
+    <div id="mobileOverlay" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-stone-950/60 z-30 hidden lg:hidden backdrop-blur-xs"></div>
+
+    <!-- SIDEBAR IZQUIERDO -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-emerald-950 text-stone-100 flex-shrink-0 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shadow-xl">
+      <div class="overflow-y-auto">
+        <!-- Encabezado Marca -->
+        <div class="p-5 border-b border-emerald-900 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-amber-500 text-emerald-950 font-black flex items-center justify-center shadow flex-shrink-0">
+              <i data-lucide="sprout" class="w-6 h-6"></i>
+            </div>
+            <div class="min-w-0">
+              <h1 id="brandTitleSidebar" class="font-extrabold text-sm leading-tight text-white truncate">Agrocomercial del Valle</h1>
+              <p class="text-[11px] text-emerald-300 truncate">agrovalle • CRM & POS</p>
+            </div>
+          </div>
+          <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-emerald-200 hover:bg-emerald-900">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Menú de Navegación -->
+        <nav class="p-3 space-y-1">
+          <p class="px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400">Operación Diaria</p>
+
+          <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-800 text-white shadow-xs">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
+            <span class="truncate">Dashboard General</span>
+          </button>
+
+          <button onclick="navigate('pos')" data-nav="pos" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-900/70">
+            <i data-lucide="receipt" class="w-4 h-4 text-emerald-300 flex-shrink-0"></i>
+            <span class="truncate">Facturación / POS</span>
+          </button>
+
+          <button onclick="navigate('inventario')" data-nav="inventario" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-900/70">
+            <div class="flex items-center gap-3 min-w-0">
+              <i data-lucide="package" class="w-4 h-4 text-emerald-300 flex-shrink-0"></i>
+              <span class="truncate">Inventario y Rotación</span>
+            </div>
+            <span id="navAlertCount" class="hidden px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-amber-500 text-emerald-950">0</span>
+          </button>
+
+          <button onclick="navigate('caja')" data-nav="caja" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-900/70">
+            <div class="flex items-center gap-3 min-w-0">
+              <i data-lucide="calculator" class="w-4 h-4 text-emerald-300 flex-shrink-0"></i>
+              <span class="truncate">Cuadre Diario de Caja</span>
+            </div>
+            <span id="navCajaDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0"></span>
+          </button>
+
+          <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400">Gestión & Ventas Web</p>
+
+          <button onclick="navigate('clientes')" data-nav="clientes" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-900/70">
+            <i data-lucide="users" class="w-4 h-4 text-emerald-300 flex-shrink-0"></i>
+            <span class="truncate">Clientes y Créditos</span>
+          </button>
+
+          <button onclick="navigate('reportes')" data-nav="reportes" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-900/70">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-300 flex-shrink-0"></i>
+            <span class="truncate">Reportes y Analítica</span>
+          </button>
+
+          <button onclick="navigate('config')" data-nav="config" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-900/70">
+            <i data-lucide="settings" class="w-4 h-4 text-emerald-300 flex-shrink-0"></i>
+            <span class="truncate">Configuración Empresa</span>
+          </button>
+
+          <button onclick="navigate('catalogo')" data-nav="catalogo" class="nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 mt-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <i data-lucide="globe" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
+              <span class="truncate">Agrovalle Online</span>
+            </div>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-amber-400 flex-shrink-0"></i>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Pie Sidebar -->
+      <div class="p-4 border-t border-emerald-900 bg-emerald-950 space-y-2.5">
+        <div class="bg-emerald-900/70 rounded-xl p-3 border border-emerald-800">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="text-emerald-300">Caja Actual:</span>
+            <span id="sidebarCajaBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300">Abierta</span>
+          </div>
+          <p id="sidebarCajaMonto" class="text-sm font-extrabold text-white">L. 0.00</p>
+        </div>
+        <button onclick="confirmResetDemo()" class="w-full py-2 px-3 rounded-xl bg-emerald-900/60 hover:bg-rose-900/80 text-emerald-200 hover:text-white text-xs font-medium flex items-center justify-center gap-2 transition border border-emerald-800">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Restaurar Datos Demo</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL FLUIDA -->
+    <div class="flex-1 min-w-0 w-full flex flex-col bg-stone-100 overflow-x-hidden">
+
+      <!-- HEADER SUPERIOR -->
+      <header class="bg-white border-b border-stone-200 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-stone-100 text-stone-700 hover:bg-stone-200">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 id="pageTitle" class="text-lg sm:text-xl font-extrabold text-stone-800 truncate">Dashboard General</h2>
+              <span id="headerCompanyTag" class="hidden sm:inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">Agrocomercial del Valle</span>
+            </div>
+            <p id="pageSubtitle" class="text-xs text-stone-500 truncate">Resumen operativo, ventas e inventario agropecuario</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <button onclick="navigate('pos')" class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold shadow-xs flex items-center gap-1.5 transition">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>Nueva Venta</span>
+          </button>
+          <button onclick="navigate('caja')" id="headerCajaBadge" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-300 text-xs font-bold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+            <span>Caja Abierta</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTENIDO DE VISTAS -->
+      <main class="p-4 sm:p-6 flex-1 w-full max-w-full space-y-6">
+
+        <!-- =============================================================== -->
+        <!-- 1. DASHBOARD GENERAL                                            -->
+        <!-- =============================================================== -->
+        <section id="view-dashboard" class="view-section space-y-6">
+          <!-- KPIs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Ventas de Hoy</span>
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                  <i data-lucide="trending-up" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <p id="kpiVentasHoy" class="text-2xl font-black text-emerald-800 mt-2">L. 0.00</p>
+              <p id="kpiFacturasHoy" class="text-xs text-stone-500 mt-1">0 facturas emitidas hoy</p>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Valor Inventario</span>
+                <div class="w-9 h-9 rounded-xl bg-stone-200 text-stone-800 flex items-center justify-center">
+                  <i data-lucide="warehouse" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <p id="kpiValorInv" class="text-2xl font-black text-stone-800 mt-2">L. 0.00</p>
+              <p id="kpiTotalSkus" class="text-xs text-stone-500 mt-1">0 productos activos en bodega</p>
+            </div>
+
+            <div onclick="navigate('inventario')" class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs cursor-pointer hover:border-amber-400 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Alertas Stock / Lotes</span>
+                <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                  <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <p id="kpiAlertas" class="text-2xl font-black text-amber-600 mt-2">0 Alertas</p>
+              <p class="text-xs text-stone-500 mt-1">Click para revisar lotes y mínimos</p>
+            </div>
+
+            <div onclick="navigate('clientes')" class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs cursor-pointer hover:border-emerald-500 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Cuentas por Cobrar</span>
+                <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center">
+                  <i data-lucide="wallet" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <p id="kpiCxc" class="text-2xl font-black text-rose-700 mt-2">L. 0.00</p>
+              <p id="kpiDeudores" class="text-xs text-stone-500 mt-1">0 productores con saldo pendiente</p>
+            </div>
+          </div>
+
+          <!-- Gráficos -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-stone-200 shadow-xs min-w-0">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="font-bold text-stone-800">Ventas vs. Compras (Últimos 7 Días)</h3>
+                  <p class="text-xs text-stone-500">Movimiento comercial de Agrocomercial del Valle</p>
+                </div>
+              </div>
+              <div class="h-64 w-full">
+                <canvas id="chartVentasCompras"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-stone-200 shadow-xs min-w-0">
+              <div class="mb-3">
+                <h3 class="font-bold text-stone-800">Inventario por Línea Agropecuaria</h3>
+                <p class="text-xs text-stone-500">Distribución valorizada en bodega</p>
+              </div>
+              <div class="h-64 w-full">
+                <canvas id="chartCategorias"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tablas Resumen -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 shadow-xs p-5 min-w-0">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-stone-800">Últimas Facturas Emitidas</h3>
+                <button onclick="navigate('reportes')" class="text-xs font-bold text-emerald-800 hover:underline">Ver historial →</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-stone-200 text-[11px] text-stone-500 uppercase">
+                      <th class="py-2.5 px-2">Factura</th>
+                      <th class="py-2.5 px-2">Cliente / Identidad</th>
+                      <th class="py-2.5 px-2">Pago</th>
+                      <th class="py-2.5 px-2 text-right">Total</th>
+                      <th class="py-2.5 px-2 text-center">Ticket</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashVentasBody" class="divide-y divide-stone-100"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 shadow-xs p-5 min-w-0">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-stone-800">Alertas de Stock y Vencimiento</h3>
+                <button onclick="navigate('inventario')" class="text-xs font-bold text-amber-700 hover:underline">Gestionar →</button>
+              </div>
+              <div id="dashAlertasList" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 2. FACTURACIÓN / POS (MAQUETACIÓN LIMPIA SIN DESBORDES)         -->
+        <!-- =============================================================== -->
+        <section id="view-pos" class="view-section hidden">
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+            <!-- COLUMNA IZQUIERDA (7 COLS): CATÁLOGO DE PRODUCTOS -->
+            <div class="xl:col-span-7 min-w-0 space-y-4">
+              <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs space-y-3">
+                <div class="relative">
+                  <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                  <input type="text" id="posSearch" oninput="renderPOSProducts()" placeholder="Buscar insumo por nombre o código SKU..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+                </div>
+                <div id="posCategoryPills" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <div id="posProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <!-- COLUMNA DERECHA (5 COLS): UN ÚNICO BLOQUE VERTICAL BLANCO -->
+            <div class="xl:col-span-5 min-w-0 w-full">
+              <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm flex flex-col gap-4 w-full">
+
+                <!-- Encabezado Orden -->
+                <div class="flex items-center justify-between pb-3 border-b border-stone-200">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-900 text-white flex items-center justify-center flex-shrink-0">
+                      <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <h3 class="font-bold text-sm text-stone-800 truncate">Orden de Facturación</h3>
+                      <p class="text-[11px] text-stone-500 truncate company-name-text">Agrocomercial del Valle</p>
+                    </div>
+                  </div>
+                  <button type="button" onclick="clearPOSCart()" class="text-xs font-semibold text-rose-600 hover:underline flex-shrink-0">Vaciar</button>
+                </div>
+
+                <!-- 1. BLOQUE CLIENTE / PRODUCTOR CON FILTRO POR IDENTIDAD -->
+                <div class="bg-stone-50 p-3.5 rounded-xl border border-stone-200 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <label class="text-xs font-bold text-stone-700">1. Cliente / Productor</label>
+                    <span id="posClientMatchCount" class="text-[11px] font-semibold text-emerald-800">0 disponibles</span>
+                  </div>
+
+                  <!-- Buscador por Identidad / DNI / RTN o Nombre -->
+                  <div class="relative">
+                    <i data-lucide="id-card" class="w-4 h-4 text-emerald-700 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input
+                      type="text"
+                      id="posClientFilterInput"
+                      oninput="filterPOSClients()"
+                      placeholder="Filtrar por N° Identidad (DNI/RTN) o nombre..."
+                      class="w-full pl-9 pr-8 py-2 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                    />
+                    <button type="button" onclick="clearPOSClientFilter()" title="Limpiar filtro" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 text-xs font-bold">✕</button>
+                  </div>
+
+                  <!-- Selector + Botón Rápido Nuevo Cliente -->
+                  <div class="flex items-center gap-2 w-full">
+                    <select id="posClientSelect" onchange="updateSelectedClientInfo()" class="flex-1 min-w-0 w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-700"></select>
+                    <button type="button" onclick="openClientModal()" title="Registrar Nuevo Cliente" class="px-3 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm flex-shrink-0">
+                      +
+                    </button>
+                  </div>
+
+                  <!-- Tarjeta Resumen del Cliente Seleccionado -->
+                  <div id="posSelectedClientCard" class="p-2.5 rounded-lg bg-white border border-stone-200 text-xs flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-stone-600">ID/RTN: <strong id="posSelDni" class="font-mono text-stone-800">0000-0000-00000</strong></span>
+                    <span id="posSelCreditInfo" class="text-emerald-800 font-semibold">Contado</span>
+                  </div>
+                </div>
+
+                <!-- 2. BLOQUE DETALLE DE FACTURA (CARRITO) -->
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-stone-700">2. Detalle de Factura</span>
+                    <span id="posCartItemsCount" class="text-[11px] text-stone-500">0 artículos</span>
+                  </div>
+                  <div id="posCartItems" class="border border-stone-200 rounded-xl p-3 max-h-60 overflow-y-auto divide-y divide-stone-100 bg-stone-50/40"></div>
+                </div>
+
+                <!-- 3. BLOQUE TOTALES Y COBRO -->
+                <div class="bg-stone-50 p-4 rounded-xl border border-stone-200 space-y-3.5">
+                  <!-- Checkbox ISV -->
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-stone-700">
+                      <input type="checkbox" id="posApplyTax" onchange="updatePOSTotals()" class="rounded text-emerald-800 focus:ring-emerald-700" />
+                      <span>Aplicar ISV (<span id="posTaxPctLabel">15</span>%)</span>
+                    </label>
+                    <span class="text-[11px] text-stone-500">Insumos exentos por defecto</span>
+                  </div>
+
+                  <!-- Filas de Totales -->
+                  <div class="space-y-1.5 text-sm border-t border-stone-200 pt-2.5">
+                    <div class="flex justify-between items-center text-stone-600">
+                      <span>Subtotal:</span>
+                      <span id="posSubtotal" class="font-semibold text-stone-800">L. 0.00</span>
+                    </div>
+                    <div class="flex justify-between items-center text-stone-600">
+                      <span>ISV (<span id="posTaxPctSummary">15</span>%):</span>
+                      <span id="posTax" class="font-semibold text-stone-800">L. 0.00</span>
+                    </div>
+                    <div class="flex justify-between items-center text-base sm:text-lg font-black text-emerald-950 pt-2 border-t border-stone-300">
+                      <span>TOTAL A PAGAR:</span>
+                      <span id="posTotal">L. 0.00</span>
+                    </div>
+                  </div>
+
+                  <!-- Selector de Método de Pago en Grid 3 Cols -->
+                  <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-stone-700">Método de Pago</label>
+                    <div class="grid grid-cols-3 gap-2">
+                      <button type="button" onclick="selectPaymentMethod('Efectivo')" data-pay="Efectivo" class="pay-method-btn py-2.5 px-2 rounded-xl border-2 border-emerald-800 bg-emerald-50 text-emerald-950 text-xs font-bold text-center transition">
+                        Efectivo
+                      </button>
+                      <button type="button" onclick="selectPaymentMethod('Transferencia')" data-pay="Transferencia" class="pay-method-btn py-2.5 px-2 rounded-xl border border-stone-300 bg-white text-stone-700 text-xs font-semibold text-center transition">
+                        Transferencia
+                      </button>
+                      <button type="button" onclick="selectPaymentMethod('Crédito')" data-pay="Crédito" class="pay-method-btn py-2.5 px-2 rounded-xl border border-stone-300 bg-white text-stone-700 text-xs font-semibold text-center transition">
+                        Crédito / Fiado
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Efectivo Recibido y Cambio / Vuelto -->
+                  <div id="posCashCalcBox" class="grid grid-cols-2 gap-3 p-3 rounded-xl bg-white border border-stone-200 items-center">
+                    <div>
+                      <label class="block text-[11px] font-bold text-stone-600 mb-1">Efectivo Recibido (L.)</label>
+                      <input type="number" step="0.01" id="posCashReceived" oninput="updatePOSChange()" placeholder="0.00" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm font-bold text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+                    </div>
+                    <div class="text-right">
+                      <span class="block text-[11px] font-bold text-stone-500">Cambio / Vuelto:</span>
+                      <span id="posChangeValue" class="text-base font-black text-emerald-800">L. 0.00</span>
+                    </div>
+                  </div>
+
+                  <!-- Botón Emitir Factura y Ticket -->
+                  <button type="button" onclick="processSale()" class="w-full py-3.5 px-4 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-xl shadow-md flex items-center justify-center gap-2 text-sm transition">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>Emitir Factura y Ticket</span>
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 3. INVENTARIO Y ROTACIÓN                                        -->
+        <!-- =============================================================== -->
+        <section id="view-inventario" class="view-section hidden space-y-5">
+          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs flex flex-col lg:flex-row gap-3 justify-between items-stretch lg:items-center">
+            <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
+              <input type="text" id="invSearch" oninput="renderInventory()" placeholder="Buscar SKU, producto o lote..." class="flex-1 px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+              <select id="invCatFilter" onchange="renderInventory()" class="px-3.5 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+                <option value="ALL">Todas las Categorías</option>
+                <option value="Semillas">Semillas</option>
+                <option value="Fertilizantes">Fertilizantes</option>
+                <option value="Agroquímicos">Agroquímicos</option>
+                <option value="Alimentos Balanceados">Alimentos Balanceados</option>
+                <option value="Veterinaria">Veterinaria</option>
+                <option value="Herramientas">Herramientas</option>
+              </select>
+              <select id="invStatusFilter" onchange="renderInventory()" class="px-3.5 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+                <option value="ALL">Todos los Estados</option>
+                <option value="LOW_STOCK">Stock Crítico</option>
+                <option value="EXPIRING">Vencimiento Próximo (≤60d)</option>
+                <option value="HIGH_ROT">Alta Rotación</option>
+                <option value="LOW_ROT">Baja Rotación</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openRestockModal()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                <i data-lucide="package-plus" class="w-4 h-4"></i>
+                <span>Entrada Stock</span>
+              </button>
+              <button onclick="openProductModal()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Nuevo Producto</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-stone-50 border-b border-stone-200 text-[11px] font-bold uppercase text-stone-500">
+                    <th class="py-3 px-4">SKU / Producto</th>
+                    <th class="py-3 px-4">Categoría</th>
+                    <th class="py-3 px-4 text-right">Stock</th>
+                    <th class="py-3 px-4 text-right">Costo / Venta</th>
+                    <th class="py-3 px-4">Lote / Vence</th>
+                    <th class="py-3 px-4">Rotación</th>
+                    <th class="py-3 px-4 text-center">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="inventoryTableBody" class="divide-y divide-stone-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 4. CUADRE DIARIO DE CAJA (DETALLADO E IMPRIMIBLE)               -->
+        <!-- =============================================================== -->
+        <section id="view-caja" class="view-section hidden space-y-6">
+          <!-- Banner Estado Caja -->
+          <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 id="cajaBannerTitle" class="text-lg font-extrabold text-stone-800">Turno de Caja Activo</h3>
+                <span id="cajaBannerBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">ABIERTA</span>
+              </div>
+              <p id="cajaBannerSub" class="text-xs text-stone-500 mt-1">Apertura registrada con fondo inicial</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="btnAddExpense" onclick="openExpenseModal()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                <i data-lucide="minus-circle" class="w-4 h-4"></i>
+                <span>Registrar Egreso / Gasto</span>
+              </button>
+              <button id="btnOpenCaja" onclick="openOpenCajaModal()" class="hidden px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                <i data-lucide="key-round" class="w-4 h-4"></i>
+                <span>Abrir Nuevo Turno</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tarjetas Resumen de Caja -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="bg-white p-4 rounded-2xl border border-stone-200">
+              <span class="text-xs font-semibold text-stone-500">Fondo Inicial</span>
+              <p id="cajaInicialVal" class="text-xl font-extrabold text-stone-800 mt-1">L. 0.00</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-stone-200">
+              <span class="text-xs font-semibold text-stone-500">Ventas en Efectivo</span>
+              <p id="cajaVentasEfecVal" class="text-xl font-extrabold text-emerald-700 mt-1">+ L. 0.00</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-stone-200">
+              <span class="text-xs font-semibold text-stone-500">Abonos Cobrados (Efec.)</span>
+              <p id="cajaAbonosVal" class="text-xl font-extrabold text-emerald-700 mt-1">+ L. 0.00</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-stone-200">
+              <span class="text-xs font-semibold text-stone-500">Egresos / Gastos</span>
+              <p id="cajaGastosVal" class="text-xl font-extrabold text-rose-700 mt-1">- L. 0.00</p>
+            </div>
+            <div class="bg-emerald-950 text-white p-4 rounded-2xl shadow-sm">
+              <span class="text-xs font-semibold text-emerald-300">Efectivo Esperado Gaveta</span>
+              <p id="cajaEsperadoVal" class="text-xl font-black text-white mt-1">L. 0.00</p>
+            </div>
+          </div>
+
+          <!-- Arqueo + Movimientos del Turno -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Formulario Arqueo y Cierre -->
+            <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-stone-200 shadow-xs space-y-4">
+              <h4 class="font-bold text-stone-800 flex items-center gap-2">
+                <i data-lucide="coins" class="w-5 h-5 text-amber-600"></i>
+                <span>Arqueo Físico y Cierre de Caja</span>
+              </h4>
+
+              <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs space-y-1.5">
+                <div class="flex justify-between">
+                  <span class="text-stone-600">Ventas Transferencia (Banco):</span>
+                  <strong id="cajaTransfInfo">L. 0.00</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-stone-600">Ventas al Crédito (CxC):</span>
+                  <strong id="cajaCreditoInfo">L. 0.00</strong>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Efectivo Físico Contado en Gaveta (L.) *</label>
+                <input type="number" step="0.01" id="cajaCountedInput" oninput="calcCajaDiff()" placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-lg font-extrabold text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+              </div>
+
+              <div id="cajaDiffBox" class="p-3.5 rounded-xl bg-stone-100 flex items-center justify-between">
+                <span class="text-xs font-bold text-stone-600">Diferencia (Sobrante / Faltante):</span>
+                <span id="cajaDiffText" class="text-base font-black text-stone-800">L. 0.00</span>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Observaciones del Cierre</label>
+                <textarea id="cajaNotesInput" rows="2" placeholder="Ej. Cuadre sin novedad, efectivo entregado a gerencia..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm"></textarea>
+              </div>
+
+              <button id="btnCloseCaja" onclick="closeCajaRegister()" class="w-full py-3 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow flex items-center justify-center gap-2">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                <span>Cerrar Caja e Imprimir Detalle</span>
+              </button>
+            </div>
+
+            <!-- Egresos del Turno + Historial de Cierres Reimprimibles -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
+                <div class="p-4 border-b border-stone-200 flex items-center justify-between">
+                  <h4 class="font-bold text-sm text-stone-800">Egresos y Gastos del Turno Actual</h4>
+                  <span class="text-xs text-stone-500">Descuentan de gaveta</span>
+                </div>
+                <div id="cajaExpensesList" class="divide-y divide-stone-100 max-h-48 overflow-y-auto"></div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
+                <div class="p-4 border-b border-stone-200">
+                  <h4 class="font-bold text-sm text-stone-800">Historial de Cierres de Caja (Reimprimibles)</h4>
+                </div>
+                <div class="overflow-x-auto max-h-64">
+                  <table class="w-full text-left text-xs">
+                    <thead class="bg-stone-50 text-stone-500 uppercase font-bold border-b border-stone-200">
+                      <tr>
+                        <th class="py-2.5 px-3">Fecha</th>
+                        <th class="py-2.5 px-3 text-right">Esperado</th>
+                        <th class="py-2.5 px-3 text-right">Contado</th>
+                        <th class="py-2.5 px-3 text-right">Diferencia</th>
+                        <th class="py-2.5 px-3 text-center">Detalle</th>
+                      </tr>
+                    </thead>
+                    <tbody id="cajaHistoryBody" class="divide-y divide-stone-100"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 5. CATÁLOGO WEB PÚBLICO (AGROVALLE ONLINE - WHATSAPP)           -->
+        <!-- =============================================================== -->
+        <section id="view-catalogo" class="view-section hidden space-y-6">
+          <div class="rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-stone-800 text-white p-6 sm:p-8 shadow">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-2">Catálogo Digital Agrovalle</span>
+            <h2 class="text-2xl sm:text-3xl font-black"><span class="company-name-text">Agrocomercial del Valle</span> — Tienda en Línea</h2>
+            <p class="text-xs sm:text-sm text-emerald-100 mt-1 max-w-2xl">Consulte existencias actualizadas y arme su lista de pedido para enviarla directamente por WhatsApp a nuestra sala de ventas.</p>
+            <div class="mt-4 flex flex-col sm:flex-row gap-2.5 max-w-2xl">
+              <input type="text" id="webSearchInput" oninput="renderWebCatalog()" placeholder="¿Qué producto busca para su finca?" class="flex-1 px-4 py-2.5 rounded-xl text-stone-800 text-sm" />
+              <select id="webCatSelect" onchange="renderWebCatalog()" class="px-4 py-2.5 rounded-xl text-stone-800 text-sm bg-white font-medium">
+                <option value="ALL">Todas las Categorías</option>
+                <option value="Semillas">Semillas</option>
+                <option value="Fertilizantes">Fertilizantes</option>
+                <option value="Agroquímicos">Agroquímicos</option>
+                <option value="Alimentos Balanceados">Alimentos Balanceados</option>
+                <option value="Veterinaria">Veterinaria</option>
+                <option value="Herramientas">Herramientas</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Barra Pedido WhatsApp -->
+          <div id="webOrderBar" class="hidden bg-emerald-50 border border-emerald-300 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span id="webOrderBadge" class="w-9 h-9 rounded-xl bg-emerald-800 text-white font-extrabold flex items-center justify-center">0</span>
+              <div>
+                <p class="font-bold text-sm text-emerald-950">Pedido Listo para Enviar</p>
+                <p id="webOrderTotalText" class="text-xs text-emerald-800">Total estimado: L. 0.00</p>
+              </div>
+            </div>
+            <div class="flex gap-2 w-full sm:w-auto">
+              <button onclick="clearWebOrder()" class="px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-xs font-bold text-stone-700">Vaciar</button>
+              <button onclick="sendWhatsAppOrder()" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Enviar por WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="webCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 6. CLIENTES Y CRÉDITOS                                          -->
+        <!-- =============================================================== -->
+        <section id="view-clientes" class="view-section hidden space-y-5">
+          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs flex flex-col sm:flex-row justify-between gap-3">
+            <input type="text" id="clientSearchInput" oninput="renderClients()" placeholder="Buscar por N° Identidad (DNI/RTN), nombre o finca..." class="flex-1 max-w-md px-4 py-2 rounded-xl border border-stone-300 text-sm" />
+            <button onclick="openClientModal()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>Registrar Productor / Cliente</span>
+            </button>
+          </div>
+
+          <div id="clientsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 7. REPORTES Y ANALÍTICA                                         -->
+        <!-- =============================================================== -->
+        <section id="view-reportes" class="view-section hidden space-y-6">
+          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 max-w-md">
+              <div>
+                <label class="block text-xs font-bold text-stone-600 mb-1">Desde</label>
+                <input type="date" id="repFromDate" onchange="renderReports()" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-600 mb-1">Hasta</label>
+                <input type="date" id="repToDate" onchange="renderReports()" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+              </div>
+            </div>
+            <button onclick="exportSalesCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Exportar Reporte CSV</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-stone-200">
+              <span class="text-xs font-bold uppercase text-stone-500">Ingresos Totales</span>
+              <p id="repRevenueVal" class="text-2xl font-black text-stone-800 mt-1">L. 0.00</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-stone-200">
+              <span class="text-xs font-bold uppercase text-stone-500">Costo Mercancía</span>
+              <p id="repCostVal" class="text-2xl font-black text-amber-700 mt-1">L. 0.00</p>
+            </div>
+            <div class="bg-emerald-50 p-5 rounded-2xl border border-emerald-300">
+              <span class="text-xs font-bold uppercase text-emerald-900">Utilidad Bruta Estimada</span>
+              <p id="repProfitVal" class="text-2xl font-black text-emerald-800 mt-1">L. 0.00</p>
+              <p id="repMarginText" class="text-xs text-emerald-700 font-semibold mt-1">Margen: 0%</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
+            <div class="p-4 border-b border-stone-200">
+              <h4 class="font-bold text-sm text-stone-800">Facturas Emitidas en el Periodo</h4>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-stone-50 text-stone-500 uppercase font-bold border-b border-stone-200">
+                  <tr>
+                    <th class="py-3 px-4">Factura</th>
+                    <th class="py-3 px-4">Fecha / Hora</th>
+                    <th class="py-3 px-4">Cliente</th>
+                    <th class="py-3 px-4">Identidad / RTN</th>
+                    <th class="py-3 px-4">Pago</th>
+                    <th class="py-3 px-4 text-right">Total</th>
+                    <th class="py-3 px-4 text-right">Utilidad</th>
+                    <th class="py-3 px-4 text-center">Ticket</th>
+                  </tr>
+                </thead>
+                <tbody id="repSalesBody" class="divide-y divide-stone-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 8. CONFIGURACIÓN EMPRESA                                        -->
+        <!-- =============================================================== -->
+        <section id="view-config" class="view-section hidden max-w-2xl">
+          <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-xs space-y-5">
+            <div class="border-b border-stone-200 pb-3">
+              <h3 class="font-bold text-lg text-stone-800">Configuración de Empresa</h3>
+              <p class="text-xs text-stone-500">Datos fiscales y comerciales impresos en facturas y cierres de caja</p>
+            </div>
+            <form onsubmit="saveCompanySettings(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">Nombre Comercial *</label>
+                  <input type="text" id="cfgName" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">RTN Empresa *</label>
+                  <input type="text" id="cfgRtn" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-mono" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">Teléfono / WhatsApp (ej. 50498451230) *</label>
+                  <input type="text" id="cfgPhone" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">Tasa ISV (%) *</label>
+                  <input type="number" step="0.01" id="cfgTax" required min="0" max="50" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-bold" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Dirección Física *</label>
+                <input type="text" id="cfgAddress" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Mensaje Pie de Ticket</label>
+                <input type="text" id="cfgFooter" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div class="pt-2 flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold">
+                  Guardar Cambios
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL IMPRIMIBLE ÚNICO (TICKET DE VENTA O CIERRE DETALLADO DE CAJA) -->
+  <!-- =================================================================== -->
+  <div id="printModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="no-print p-4 bg-emerald-950 text-white flex items-center justify-between">
+        <h3 id="printModalTitle" class="font-bold text-sm sm:text-base">Comprobante Imprimible</h3>
+        <button onclick="closeModal('printModal')" class="text-emerald-300 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- ÁREA QUE SE IMPRIME -->
+      <div id="printArea" class="p-6 overflow-y-auto text-xs text-stone-900 space-y-4 bg-white font-mono"></div>
+
+      <div class="no-print p-4 bg-stone-100 border-t border-stone-200 flex gap-3">
+        <button onclick="closeModal('printModal')" class="flex-1 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-700 text-xs font-bold hover:bg-stone-50">
+          Cerrar
+        </button>
+        <button onclick="window.print()" class="flex-1 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold flex items-center justify-center gap-2">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Imprimir Documento</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODALES DE FORMULARIO                                               -->
+  <!-- =================================================================== -->
+
+  <!-- Modal Producto -->
+  <div id="productModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="p-4 bg-emerald-950 text-white flex items-center justify-between">
+        <h3 id="prodModalTitle" class="font-bold text-base">Producto Agropecuario</h3>
+        <button onclick="closeModal('productModal')" class="text-emerald-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveProduct(event)" class="p-5 space-y-3.5 max-h-[80vh] overflow-y-auto">
+        <input type="hidden" id="prodId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">SKU *</label>
+            <input type="text" id="prodSku" required class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Categoría *</label>
+            <select id="prodCategory" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+              <option value="Semillas">Semillas</option>
+              <option value="Fertilizantes">Fertilizantes</option>
+              <option value="Agroquímicos">Agroquímicos</option>
+              <option value="Alimentos Balanceados">Alimentos Balanceados</option>
+              <option value="Veterinaria">Veterinaria</option>
+              <option value="Herramientas">Herramientas</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Nombre del Producto *</label>
+          <input type="text" id="prodName" required class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Stock *</label>
+            <input type="number" id="prodStock" required min="0" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Stock Mín. *</label>
+            <input type="number" id="prodMinStock" required min="1" value="10" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Unidad *</label>
+            <select id="prodUnit" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+              <option value="Sacos">Sacos</option>
+              <option value="Litros">Litros</option>
+              <option value="Kg">Kg</option>
+              <option value="Unidades">Unidades</option>
+              <option value="Frascos">Frascos</option>
+              <option value="Bolsas">Bolsas</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Costo Compra (L.) *</label>
+            <input type="number" step="0.01" id="prodCost" required min="0" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Precio Venta (L.) *</label>
+            <input type="number" step="0.01" id="prodPrice" required min="0" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Lote</label>
+            <input type="text" id="prodBatch" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Fecha Vencimiento</label>
+            <input type="date" id="prodExpiry" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-stone-200">
+          <button type="button" onclick="closeModal('productModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-stone-600">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Entrada Stock -->
+  <div id="restockModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="p-4 bg-amber-700 text-white flex items-center justify-between">
+        <h3 class="font-bold text-base">Entrada de Mercancía a Bodega</h3>
+        <button onclick="closeModal('restockModal')" class="text-amber-100 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="processRestock(event)" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Producto *</label>
+          <select id="restockProdSelect" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Cantidad Ingreso *</label>
+            <input type="number" id="restockQty" required min="1" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Nuevo Costo (Opcional)</label>
+            <input type="number" step="0.01" id="restockCost" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('restockModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-stone-600">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">Registrar Entrada</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Cliente (Con Identidad DNI/RTN) -->
+  <div id="clientModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="p-4 bg-emerald-950 text-white flex items-center justify-between">
+        <h3 id="clientModalTitle" class="font-bold text-base">Productor / Cliente</h3>
+        <button onclick="closeModal('clientModal')" class="text-emerald-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveClient(event)" class="p-5 space-y-3.5">
+        <input type="hidden" id="cliId" />
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">N° Identidad (DNI) o RTN *</label>
+          <input type="text" id="cliDni" required placeholder="Ej. 0615-1985-00342" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-mono" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Nombre Completo *</label>
+          <input type="text" id="cliName" required placeholder="Ej. Don Carlos Mendoza" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Finca / Empresa</label>
+          <input type="text" id="cliFarm" placeholder="Ej. Hacienda El Valle" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Teléfono *</label>
+            <input type="text" id="cliPhone" required placeholder="Ej. 9876-5432" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Límite Crédito (L.)</label>
+            <input type="number" id="cliLimit" value="15000" min="0" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-stone-200">
+          <button type="button" onclick="closeModal('clientModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-stone-600">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Guardar Cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Abono Cliente -->
+  <div id="abonoModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl overflow-hidden">
+      <div class="p-4 bg-emerald-900 text-white flex items-center justify-between">
+        <h3 class="font-bold text-base">Registrar Abono a Cuenta</h3>
+        <button onclick="closeModal('abonoModal')" class="text-emerald-200 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="processAbono(event)" class="p-5 space-y-4">
+        <input type="hidden" id="abonoClientId" />
+        <div class="p-3 rounded-xl bg-stone-100 text-xs">
+          <p id="abonoClientInfo" class="font-bold text-stone-800"></p>
+          <p id="abonoDebtInfo" class="text-rose-700 font-semibold mt-0.5"></p>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Monto del Abono (L.) *</label>
+          <input type="number" step="0.01" id="abonoAmount" required min="1" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-base font-extrabold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Forma de Pago</label>
+          <select id="abonoMethod" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+            <option value="Efectivo">Efectivo (Ingresa a Caja)</option>
+            <option value="Transferencia">Transferencia Bancaria</option>
+          </select>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('abonoModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-stone-600">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Aplicar Abono</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Egreso de Caja -->
+  <div id="expenseModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="p-4 bg-rose-800 text-white flex items-center justify-between">
+        <h3 class="font-bold text-base">Registrar Egreso / Gasto de Caja</h3>
+        <button onclick="closeModal('expenseModal')" class="text-rose-200 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveExpense(event)" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Motivo / Concepto *</label>
+          <input type="text" id="expConcept" required placeholder="Ej. Flete descarga concentrado, viáticos..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Categoría</label>
+            <select id="expCat" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+              <option value="Fletes y Descarga">Fletes y Descarga</option>
+              <option value="Pago Proveedor">Pago Proveedor</option>
+              <option value="Servicios / Local">Servicios / Local</option>
+              <option value="Viáticos / Otros">Viáticos / Otros</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Monto (L.) *</label>
+            <input type="number" step="0.01" id="expAmount" required min="1" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-bold" />
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('expenseModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-stone-600">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold">Registrar Egreso</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Apertura Caja -->
+  <div id="openCajaModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl overflow-hidden">
+      <div class="p-4 bg-emerald-950 text-white flex items-center justify-between">
+        <h3 class="font-bold text-base">Abrir Turno de Caja</h3>
+        <button onclick="closeModal('openCajaModal')" class="text-emerald-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="processOpenCaja(event)" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Fondo Inicial en Gaveta (L.) *</label>
+          <input type="number" step="0.01" id="openCajaAmount" required min="0" value="2500" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-lg font-extrabold" />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal('openCajaModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-stone-600">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Abrir Caja</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Confirmación -->
+  <div id="confirmModal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
+      <h3 id="confirmTitle" class="font-extrabold text-base text-stone-800">¿Confirmar acción?</h3>
+      <p id="confirmDesc" class="text-xs text-stone-600"></p>
+      <div class="flex gap-3 pt-2">
+        <button onclick="closeModal('confirmModal')" class="flex-1 py-2.5 rounded-xl border border-stone-300 text-xs font-bold text-stone-700">Cancelar</button>
+        <button id="confirmOkBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Flotante -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =================================================================== -->
+  <!-- JAVASCRIPT COMPLETO (PERSISTENCIA agrovalle_*)                      -->
+  <!-- =================================================================== -->
+  <script>
+    const STORAGE_KEY = 'agrovalle_crm_erp_v1';
+
+    const todayISO = () => new Date().toISOString().split('T')[0];
+    const addDaysISO = (days) => {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return d.toISOString().split('T')[0];
+    };
+    const fmtMoney = (n) => 'L. ' + Number(n || 0).toLocaleString('es-HN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function getDefaultState() {
+      return {
+        company: {
+          name: 'Agrocomercial del Valle',
+          rtn: '0615-1998-004521',
+          phone: '50498451230',
+          address: 'Barrio El Centro, Calle Principal, San Marcos de Colón, Choluteca',
+          taxRate: 15,
+          footer: '¡Gracias por su compra en Agrocomercial del Valle! Su aliado en el campo.'
+        },
+        products: [
+          { id: 'p1', sku: 'FER-046', name: 'Urea Granulada 46% Nitrógeno (100 lbs)', category: 'Fertilizantes', stock: 85, minStock: 25, unit: 'Sacos', cost: 720, price: 850, batch: 'L-2026-U1', expiry: addDaysISO(320), soldCount: 145 },
+          { id: 'p2', sku: 'SEM-102', name: 'Semilla Maíz Híbrido DK-390 (Bolsa 60k)', category: 'Semillas', stock: 12, minStock: 15, unit: 'Bolsas', cost: 2450, price: 2950, batch: 'SM-884', expiry: addDaysISO(35), soldCount: 64 },
+          { id: 'p3', sku: 'AGR-305', name: 'Herbicida Glifosato 48% SL (Galón)', category: 'Agroquímicos', stock: 42, minStock: 15, unit: 'Litros', cost: 310, price: 395, batch: 'GL-902', expiry: addDaysISO(210), soldCount: 98 },
+          { id: 'p4', sku: 'ALI-501', name: 'Concentrado Ganado Lechero 18% Prot.', category: 'Alimentos Balanceados', stock: 64, minStock: 30, unit: 'Sacos', cost: 430, price: 510, batch: 'AL-441', expiry: addDaysISO(50), soldCount: 210 },
+          { id: 'p5', sku: 'VET-210', name: 'Desparasitante Ivermectina 1% (500ml)', category: 'Veterinaria', stock: 8, minStock: 12, unit: 'Frascos', cost: 380, price: 490, batch: 'VT-112', expiry: addDaysISO(25), soldCount: 52 },
+          { id: 'p6', sku: 'HER-701', name: 'Bomba Aspersora de Mochila 20L Manual', category: 'Herramientas', stock: 19, minStock: 6, unit: 'Unidades', cost: 1150, price: 1480, batch: 'HR-2026', expiry: '', soldCount: 14 },
+          { id: 'p7', sku: 'FER-115', name: 'Fórmula Completa 18-46-0 DAP (100 lbs)', category: 'Fertilizantes', stock: 50, minStock: 20, unit: 'Sacos', cost: 890, price: 1040, batch: 'DP-519', expiry: addDaysISO(400), soldCount: 88 },
+          { id: 'p8', sku: 'AGR-412', name: 'Insecticida Cipermetrina 25% EC (1 Litro)', category: 'Agroquímicos', stock: 27, minStock: 10, unit: 'Litros', cost: 260, price: 345, batch: 'CP-308', expiry: addDaysISO(180), soldCount: 41 },
+          { id: 'p9', sku: 'SEM-205', name: 'Semilla Pasto Brachiaria Brizantha (5 kg)', category: 'Semillas', stock: 16, minStock: 8, unit: 'Bolsas', cost: 680, price: 840, batch: 'PB-771', expiry: addDaysISO(140), soldCount: 9 },
+          { id: 'p10', sku: 'VET-330', name: 'Vitamina AD3E Inyectable Ganado (250ml)', category: 'Veterinaria', stock: 22, minStock: 10, unit: 'Frascos', cost: 210, price: 290, batch: 'AD-604', expiry: addDaysISO(290), soldCount: 33 }
+        ],
+        clients: [
+          { id: 'c0', dni: '0000-0000-00000', name: 'Consumidor Final', farm: 'Venta de Mostrador', phone: '0000-0000', creditLimit: 0, debt: 0, totalPurchased: 18450 },
+          { id: 'c1', dni: '0615-1978-00412', name: 'Don José Antonio Zelaya', farm: 'Hacienda El Roble', phone: '9945-1234', creditLimit: 25000, debt: 6850, totalPurchased: 42300 },
+          { id: 'c2', dni: '0601-1986-01928', name: 'Ing. María Fernanda Lagos', farm: 'Finca Las Colinas', phone: '9812-7741', creditLimit: 40000, debt: 12400, totalPurchased: 68900 },
+          { id: 'c3', dni: '0615-9002-11450', name: 'Cooperativa Agrícola El Valle', farm: 'Productores Asociados', phone: '9733-5509', creditLimit: 60000, debt: 0, totalPurchased: 115200 },
+          { id: 'c4', dni: '0703-1982-00815', name: 'Rigoberto Valladares', farm: 'Ganadería Los Laureles', phone: '9620-8812', creditLimit: 15000, debt: 3200, totalPurchased: 24100 }
+        ],
+        sales: [
+          {
+            id: 'ADV-1001',
+            date: addDaysISO(-1),
+            time: '14:30',
+            clientId: 'c2',
+            clientDni: '0601-1986-01928',
+            clientName: 'Ing. María Fernanda Lagos',
+            paymentMethod: 'Crédito',
+            subtotal: 5900,
+            tax: 0,
+            total: 5900,
+            profit: 1000,
+            items: [{ productId: 'p2', name: 'Semilla Maíz Híbrido DK-390 (Bolsa 60k)', qty: 2, price: 2950, cost: 2450 }]
+          },
+          {
+            id: 'ADV-1002',
+            date: todayISO(),
+            time: '08:45',
+            clientId: 'c0',
+            clientDni: '0000-0000-00000',
+            clientName: 'Consumidor Final',
+            paymentMethod: 'Efectivo',
+            subtotal: 2040,
+            tax: 0,
+            total: 2040,
+            profit: 320,
+            items: [{ productId: 'p4', name: 'Concentrado Ganado Lechero 18% Prot.', qty: 4, price: 510, cost: 430 }]
+          },
+          {
+            id: 'ADV-1003',
+            date: todayISO(),
+            time: '10:20',
+            clientId: 'c3',
+            clientDni: '0615-9002-11450',
+            clientName: 'Cooperativa Agrícola El Valle',
+            paymentMethod: 'Transferencia',
+            subtotal: 8500,
+            tax: 0,
+            total: 8500,
+            profit: 1300,
+            items: [{ productId: 'p1', name: 'Urea Granulada 46% Nitrógeno (100 lbs)', qty: 10, price: 850, cost: 720 }]
+          }
+        ],
+        purchases: [
+          { date: addDaysISO(-4), total: 14500 },
+          { date: addDaysISO(-2), total: 9800 },
+          { date: todayISO(), total: 4500 }
+        ],
+        cashRegister: {
+          isOpen: true,
+          openedAt: todayISO() + ' 07:30',
+          initialAmount: 2500,
+          abonosList: [
+            { id: 'ab1', time: '09:10', clientName: 'Don José Antonio Zelaya', method: 'Efectivo', amount: 1500 }
+          ],
+          expenses: [
+            { id: 'e1', time: '09:40', concept: 'Pago descarga camión de concentrados', category: 'Fletes y Descarga', amount: 350 }
+          ],
+          history: [
+            {
+              id: 'CIE-001',
+              date: addDaysISO(-1),
+              closedAt: addDaysISO(-1) + ' 17:45',
+              initial: 2500,
+              cashSalesTotal: 6270,
+              abonosTotal: 0,
+              expensesTotal: 350,
+              transferTotal: 3200,
+              creditTotal: 5900,
+              expected: 8420,
+              counted: 8420,
+              diff: 0,
+              notes: 'Cierre exacto sin novedad - Agrocomercial del Valle',
+              cashSalesDetail: [
+                { id: 'ADV-0998', time: '10:15', clientName: 'Consumidor Final', total: 3420 },
+                { id: 'ADV-0999', time: '15:20', clientName: 'Rigoberto Valladares', total: 2850 }
+              ],
+              abonosDetail: [],
+              expensesDetail: [
+                { time: '11:00', concept: 'Viáticos entrega rural', category: 'Viáticos / Otros', amount: 350 }
+              ]
             }
-            body.printing-receipt #appLayout,
-            body.printing-receipt #cashCloseModal,
-            body.printing-receipt #genericModal {
-                display: none !important;
-            }
-            body.printing-receipt #receiptModal {
-                position: static !important;
-                display: block !important;
-                background: #ffffff !important;
-                padding: 0 !important;
-            }
-            body.printing-receipt #receiptModalBox {
-                box-shadow: none !important;
-                border: none
+          ]
+        }
+      };
+    }
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || getDefaultState();
+    let posCart = [];
+    let posPaymentMethod = 'Efectivo';
+    let posCatFilter = 'ALL';
+    let webOrderCart = [];
+    let charts = { vc: null, cat: null };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateSidebarCajaBadge();
+    }
+
+    function applyBranding() {
+      const c = state.company;
+      document.title = `${c.name} | CRM & POS Agropecuario`;
+      document.getElementById('brandTitleSidebar').textContent = c.name;
+      document.getElementById('headerCompanyTag').textContent = c.name;
+      document.querySelectorAll('.company-name-text').forEach(el => el.textContent = c.name);
+      document.getElementById('posTaxPctLabel').textContent = c.taxRate;
+      document.getElementById('posTaxPctSummary').textContent = c.taxRate;
+    }
+
+    // --- NAVEGACIÓN ---
+    const titlesMap = {
+      dashboard: ['Dashboard General', 'Resumen operativo, ventas e inventario agropecuario'],
+      pos: ['Facturación / POS', 'Búsqueda por identidad/SKU, cobro rápido y emisión de tickets'],
+      inventario: ['Inventario y Rotación', 'Control de existencias, lotes, vencimientos y rotación'],
+      caja: ['Cuadre Diario de Caja', 'Arqueo de efectivo, egresos operativos y cierre detallado imprimible'],
+      catalogo: ['Agrovalle Online', 'Catálogo web público con pedidos directos por WhatsApp'],
+      clientes: ['Clientes y Créditos', 'Directorio de productores por DNI/RTN, límites y abonos'],
+      reportes: ['Reportes y Analítica', 'Ingresos, utilidad bruta y exportación CSV'],
+      config: ['Configuración Empresa', 'Datos fiscales, teléfono WhatsApp e impuestos']
+    };
+
+    function navigate(viewId) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === viewId) {
+          btn.className = 'nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-emerald-800 text-white shadow-xs';
+        } else if (btn.dataset.nav === 'catalogo') {
+          btn.className = 'nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 mt-2';
+        } else {
+          btn.className = 'nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-emerald-100 hover:bg-emerald-900/70';
+        }
+      });
+
+      document.getElementById('pageTitle').textContent = titlesMap[viewId][0];
+      document.getElementById('pageSubtitle').textContent = titlesMap[viewId][1];
+
+      if (window.innerWidth < 1024) {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('mobileOverlay').classList.add('hidden');
+      }
+
+      if (viewId === 'dashboard') renderDashboard();
+      if (viewId === 'pos') renderPOS();
+      if (viewId === 'inventario') renderInventory();
+      if (viewId === 'caja') renderCaja();
+      if (viewId === 'catalogo') renderWebCatalog();
+      if (viewId === 'clientes') renderClients();
+      if (viewId === 'reportes') renderReports();
+      if (viewId === 'config') renderConfig();
+
+      lucide.createIcons();
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('mobileOverlay').classList.toggle('hidden');
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toastBox');
+      const bg = type === 'error' ? 'bg-rose-800 border-rose-600' : type === 'warning' ? 'bg-amber-700 border-amber-500' : 'bg-emerald-900 border-emerald-700';
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-white text-xs sm:text-sm font-semibold shadow-lg ${bg}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    // --- HELPERS INVENTARIO ---
+    function daysToExpiry(exp) {
+      if (!exp) return 9999;
+      return Math.ceil((new Date(exp) - new Date(todayISO())) / 86400000);
+    }
+
+    function getAlerts() {
+      const list = [];
+      state.products.forEach(p => {
+        if (p.stock <= p.minStock) {
+          list.push({ prod: p, kind: 'STOCK', text: `Stock bajo: ${p.stock} ${p.unit} (Mín: ${p.minStock})` });
+        }
+        const d = daysToExpiry(p.expiry);
+        if (d <= 60) {
+          list.push({ prod: p, kind: 'EXP', text: d < 0 ? `Vencido hace ${Math.abs(d)} días` : `Vence en ${d} días (${p.expiry})` });
+        }
+      });
+      return list;
+    }
+
+    // --- 1. DASHBOARD ---
+    function renderDashboard() {
+      const today = todayISO();
+      const todaySales = state.sales.filter(s => s.date === today);
+      const totalToday = todaySales.reduce((s, x) => s + x.total, 0);
+      const invCost = state.products.reduce((s, p) => s + (p.stock * p.cost), 0);
+      const alerts = getAlerts();
+      const debtors = state.clients.filter(c => c.debt > 0);
+      const cxc = debtors.reduce((s, c) => s + c.debt, 0);
+
+      document.getElementById('kpiVentasHoy').textContent = fmtMoney(totalToday);
+      document.getElementById('kpiFacturasHoy').textContent = `${todaySales.length} facturas emitidas hoy`;
+      document.getElementById('kpiValorInv').textContent = fmtMoney(invCost);
+      document.getElementById('kpiTotalSkus').textContent = `${state.products.length} productos activos en bodega`;
+      document.getElementById('kpiAlertas').textContent = `${alerts.length} Alertas`;
+      document.getElementById('kpiCxc').textContent = fmtMoney(cxc);
+      document.getElementById('kpiDeudores').textContent = `${debtors.length} productores con saldo`;
+
+      const navBadge = document.getElementById('navAlertCount');
+      if (alerts.length > 0) {
+        navBadge.textContent = alerts.length;
+        navBadge.classList.remove('hidden');
+      } else {
+        navBadge.classList.add('hidden');
+      }
+
+      document.getElementById('dashVentasBody').innerHTML = [...state.sales].reverse().slice(0, 6).map(s => `
+        <tr class="hover:bg-stone-50">
+          <td class="py-2.5 px-2 font-mono font-bold text-stone-700">${s.id}</td>
+          <td class="py-2.5 px-2">
+            <p class="font-semibold text-stone-800">${s.clientName}</p>
+            <p class="text-[11px] font-mono text-stone-500">${s.clientDni || '0000-0000-00000'}</p>
+          </td>
+          <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-stone-100 text-stone-700 text-xs">${s.paymentMethod}</span></td>
+          <td class="py-2.5 px-2 text-right font-bold text-emerald-800">${fmtMoney(s.total)}</td>
+          <td class="py-2.5 px-2 text-center">
+            <button onclick="openSaleReceipt('${s.id}')" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs font-bold">Ver</button>
+          </td>
+        </tr>
+      `).join('');
+
+      const alertsEl = document.getElementById('dashAlertasList');
+      alertsEl.innerHTML = alerts.length === 0
+        ? `<p class="text-xs text-stone-400 text-center py-6">Sin alertas pendientes.</p>`
+        : alerts.slice(0, 6).map(a => `
+          <div class="p-3 rounded-xl border ${a.kind === 'STOCK' ? 'bg-rose-50/70 border-rose-200' : 'bg-amber-50/70 border-amber-200'} flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-stone-800 truncate">${a.prod.name}</p>
+              <p class="text-[11px] ${a.kind === 'STOCK' ? 'text-rose-700' : 'text-amber-700'} font-semibold">${a.text}</p>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${a.kind === 'STOCK' ? 'bg-rose-200 text-rose-900' : 'bg-amber-200 text-amber-900'} flex-shrink-0">
+              ${a.kind === 'STOCK' ? 'Stock' : 'Lote'}
+            </span>
+          </div>
+        `).join('');
+
+      renderCharts();
+    }
+
+    function renderCharts() {
+      const labels = [], vData = [], cData = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = addDaysISO(-i);
+        labels.push(d.slice(5));
+        vData.push(state.sales.filter(s => s.date === d).reduce((sum, x) => sum + x.total, 0));
+        cData.push(state.purchases.filter(p => p.date === d).reduce((sum, x) => sum + x.total, 0));
+      }
+
+      const ctx1 = document.getElementById('chartVentasCompras').getContext('2d');
+      if (charts.vc) charts.vc.destroy();
+      charts.vc = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Ventas (L.)', data: vData, backgroundColor: '#166534', borderRadius: 6 },
+            { label: 'Compras (L.)', data: cData, backgroundColor: '#d97706', borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+      });
+
+      const catTotals = {};
+      state.products.forEach(p => { catTotals[p.category] = (catTotals[p.category] || 0) + (p.stock * p.cost); });
+      const ctx2 = document.getElementById('chartCategorias').getContext('2d');
+      if (charts.cat) charts.cat.destroy();
+      charts.cat = new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(catTotals),
+          datasets: [{
+            data: Object.values(catTotals),
+            backgroundColor: ['#14532d', '#15803d', '#22c55e', '#d97706', '#78716c', '#a8a29e']
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 11 } } } } }
+      });
+    }
+
+    // --- 2. FACTURACIÓN / POS ---
+    function renderPOS() {
+      const cats = ['ALL', 'Semillas', 'Fertilizantes', 'Agroquímicos', 'Alimentos Balanceados', 'Veterinaria', 'Herramientas'];
+      document.getElementById('posCategoryPills').innerHTML = cats.map(c => `
+        <button type="button" onclick="setPOSCat('${c}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${posCatFilter === c ? 'bg-emerald-800 text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200'}">
+          ${c === 'ALL' ? 'Todos' : c}
+        </button>
+      `).join('');
+
+      filterPOSClients();
+      renderPOSProducts();
+      renderPOSCart();
+    }
+
+    function setPOSCat(c) {
+      posCatFilter = c;
+      renderPOS();
+    }
+
+    function filterPOSClients() {
+      const q = (document.getElementById('posClientFilterInput').value || '').toLowerCase().replace(/-/g, '').trim();
+      const select = document.getElementById('posClientSelect');
+      const prevSelected = select.value;
+
+      const matches = state.clients.filter(c => {
+        const cleanDni = (c.dni || '').toLowerCase().replace(/-/g, '');
+        return cleanDni.includes(q) || c.name.toLowerCase().includes(q) || (c.farm && c.farm.toLowerCase().includes(q));
+      });
+
+      document.getElementById('posClientMatchCount').textContent = `${matches.length} ${matches.length === 1 ? 'encontrado' : 'disponibles'}`;
+
+      if (matches.length === 0) {
+        select.innerHTML = `<option value="">Sin coincidencias — presione "+" para registrar</option>`;
+      } else {
+        select.innerHTML = matches.map(c => `
+          <option value="${c.id}">[${c.dni}] ${c.name} ${c.debt > 0 ? `(Saldo: ${fmtMoney(c.debt)})` : ''}</option>
+        `).join('');
+
+        // Selección automática si coincide exactamente el DNI
+        const exactDni = matches.find(c => (c.dni || '').toLowerCase().replace(/-/g, '') === q && q.length >= 4);
+        if (exactDni) {
+          select.value = exactDni.id;
+        } else if (matches.some(c => c.id === prevSelected)) {
+          select.value = prevSelected;
+        }
+      }
+      updateSelectedClientInfo();
+    }
+
+    function clearPOSClientFilter() {
+      document.getElementById('posClientFilterInput').value = '';
+      filterPOSClients();
+    }
+
+    function updateSelectedClientInfo() {
+      const id = document.getElementById('posClientSelect').value;
+      const c = state.clients.find(x => x.id === id);
+      if (!c) {
+        document.getElementById('posSelDni').textContent = '---';
+        document.getElementById('posSelCreditInfo').textContent = 'Sin seleccionar';
+        return;
+      }
+      document.getElementById('posSelDni').textContent = c.dni || '0000-0000-00000';
+      if (c.id === 'c0') {
+        document.getElementById('posSelCreditInfo').textContent = 'Venta de Contado';
+      } else {
+        const disp = Math.max(0, c.creditLimit - c.debt);
+        document.getElementById('posSelCreditInfo').textContent = `Disp. Crédito: ${fmtMoney(disp)}`;
+      }
+    }
+
+    function renderPOSProducts() {
+      const q = (document.getElementById('posSearch').value || '').toLowerCase();
+      const filtered = state.products.filter(p => {
+        const matchText = p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q);
+        const matchCat = posCatFilter === 'ALL' || p.category === posCatFilter;
+        return matchText && matchCat;
+      });
+
+      document.getElementById('posProductsGrid').innerHTML = filtered.map(p => {
+        const noStock = p.stock <= 0;
+        return `
+          <div onclick="${noStock ? '' : `addToPOSCart('${p.id}')`}" class="bg-white p-4 rounded-2xl border ${noStock ? 'border-stone-200 opacity-55 cursor-not-allowed' : 'border-stone-200 hover:border-emerald-700 hover:shadow-sm cursor-pointer'} transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="px-2 py-0.5 rounded bg-stone-100 text-stone-700 font-mono text-[11px] font-bold">${p.sku}</span>
+                <span class="text-xs font-bold ${p.stock <= p.minStock ? 'text-rose-700' : 'text-emerald-800'}">${p.stock} ${p.unit}</span>
+              </div>
+              <h4 class="font-bold text-sm text-stone-800 leading-snug">${p.name}</h4>
+              <p class="text-[11px] text-stone-500 mt-1">${p.category}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between">
+              <span class="font-black text-base text-emerald-800">${fmtMoney(p.price)}</span>
+              <span class="w-7 h-7 rounded-lg bg-emerald-800 text-white flex items-center justify-center font-bold text-sm">+</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToPOSCart(prodId) {
+      const p = state.products.find(x => x.id === prodId);
+      if (!p || p.stock <= 0) return;
+      const item = posCart.find(i => i.productId === prodId);
+      if (item) {
+        if (item.qty + 1 > p.stock) {
+          showToast(`Stock máximo: ${p.stock} ${p.unit}`, 'warning');
+          return;
+        }
+        item.qty++;
+      } else {
+        posCart.push({ productId: p.id, name: p.name, price: p.price, cost: p.cost, unit: p.unit, maxStock: p.stock, qty: 1 });
+      }
+      renderPOSCart();
+    }
+
+    function changePOSQty(prodId, delta) {
+      const item = posCart.find(i => i.productId === prodId);
+      if (!item) return;
+      const next = item.qty + delta;
+      if (next <= 0) {
+        posCart = posCart.filter(i => i.productId !== prodId);
+      } else if (next > item.maxStock) {
+        showToast(`Solo hay ${item.maxStock} ${item.unit} en bodega`, 'warning');
+        return;
+      } else {
+        item.qty = next;
+      }
+      renderPOSCart();
+    }
+
+    function clearPOSCart() {
+      posCart = [];
+      renderPOSCart();
+    }
+
+    function renderPOSCart() {
+      const el = document.getElementById('posCartItems');
+      const totalUnits = posCart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('posCartItemsCount').textContent = `${totalUnits} ${totalUnits === 1 ? 'artículo' : 'artículos'}`;
+
+      if (posCart.length === 0) {
+        el.innerHTML = `<p class="py-6 text-center text-xs text-stone-400">Seleccione insumos del catálogo para agregarlos a la factura.</p>`;
+      } else {
+        el.innerHTML = posCart.map(i => `
+          <div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold text-stone-800 truncate">${i.name}</p>
+              <p class="text-[11px] text-stone-500">${fmtMoney(i.price)} / ${i.unit}</p>
+            </div>
+            <div class="flex items-center gap-1 flex-shrink-0">
+              <button type="button" onclick="changePOSQty('${i.productId}', -1)" class="w-6 h-6 rounded-lg bg-stone-200 hover:bg-stone-300 font-bold text-xs">-</button>
+              <span class="w-6 text-center text-xs font-bold">${i.qty}</span>
+              <button type="button" onclick="changePOSQty('${i.productId}', 1)" class="w-6 h-6 rounded-lg bg-stone-200 hover:bg-stone-300 font-bold text-xs">+</button>
+            </div>
+            <span class="text-xs font-extrabold text-stone-800 text-right w-20 flex-shrink-0">${fmtMoney(i.price * i.qty)}</span>
+          </div>
+        `).join('');
+      }
+      updatePOSTotals();
+    }
+
+    function getPOSTotals() {
+      const subtotal = posCart.reduce((s, i) => s + (i.price * i.qty), 0);
+      const applyTax = document.getElementById('posApplyTax').checked;
+      const tax = applyTax ? subtotal * ((state.company.taxRate || 15) / 100) : 0;
+      const total = subtotal + tax;
+      return { subtotal, tax, total };
+    }
+
+    function updatePOSTotals() {
+      const { subtotal, tax, total } = getPOSTotals();
+      document.getElementById('posSubtotal').textContent = fmtMoney(subtotal);
+      document.getElementById('posTax').textContent = fmtMoney(tax);
+      document.getElementById('posTotal').textContent = fmtMoney(total);
+      updatePOSChange();
+    }
+
+    function updatePOSChange() {
+      const { total } = getPOSTotals();
+      const rec = Number(document.getElementById('posCashReceived').value || 0);
+      const change = rec > total ? rec - total : 0;
+      document.getElementById('posChangeValue').textContent = fmtMoney(change);
+    }
+
+    function selectPaymentMethod(method) {
+      posPaymentMethod = method;
+      document.querySelectorAll('.pay-method-btn').forEach(btn => {
+        if (btn.dataset.pay === method) {
+          btn.className = 'pay-method-btn py-2.5 px-2 rounded-xl border-2 border-emerald-800 bg-emerald-50 text-emerald-950 text-xs font-bold text-center transition';
+        } else {
+          btn.className = 'pay-method-btn py-2.5 px-2 rounded-xl border border-stone-300 bg-white text-stone-700 text-xs font-semibold text-center transition';
+        }
+      });
+      const cashBox = document.getElementById('posCashCalcBox');
+      if (method === 'Efectivo') cashBox.classList.remove('hidden');
+      else cashBox.classList.add('hidden');
+    }
+
+    function processSale() {
+      if (posCart.length === 0) {
+        showToast('Agregue productos al carrito antes de facturar', 'error');
+        return;
+      }
+      if (!state.cashRegister.isOpen) {
+        showToast('La caja está cerrada. Ábrala primero para facturar.', 'error');
+        navigate('caja');
+        return;
+      }
+      const clientId = document.getElementById('posClientSelect').value;
+      const client = state.clients.find(c => c.id === clientId);
+      if (!client) {
+        showToast('Seleccione un cliente válido', 'error');
+        return;
+      }
+
+      const { subtotal, tax, total } = getPOSTotals();
+      const totalCost = posCart.reduce((s, i) => s + (i.cost * i.qty), 0);
+
+      if (posPaymentMethod === 'Crédito') {
+        if (client.id === 'c0') {
+          showToast('No se otorga crédito a Consumidor Final. Filtre un productor por DNI.', 'error');
+          return;
+        }
+        if (client.debt + total > client.creditLimit) {
+          showToast(`Crédito insuficiente (Disponible: ${fmtMoney(client.creditLimit - client.debt)})`, 'error');
+          return;
+        }
+        client.debt += total;
+      }
+
+      posCart.forEach(item => {
+        const prod = state.products.find(p => p.id === item.productId);
+        if (prod) {
+          prod.stock -= item.qty;
+          prod.soldCount += item.qty;
+        }
+      });
+
+      client.totalPurchased += total;
+
+      const sale = {
+        id: 'ADV-' + (1001 + state.sales.length),
+        date: todayISO(),
+        time: new Date().toTimeString().slice(0, 5),
+        clientId: client.id,
+        clientDni: client.dni,
+        clientName: client.name,
+        paymentMethod: posPaymentMethod,
+        subtotal,
+        tax,
+        total,
+        profit: subtotal - totalCost,
+        items: posCart.map(i => ({ productId: i.productId, name: i.name, qty: i.qty, price: i.price, cost: i.cost }))
+      };
+
+      state.sales.push(sale);
+      posCart = [];
+      document.getElementById('posCashReceived').value = '';
+      saveState();
+      renderPOS();
+      showToast(`Factura ${sale.id} emitida por ${fmtMoney(total)}`);
+      openSaleReceipt(sale.id);
+    }
+
+    // --- TICKET DE VENTA IMPRIMIBLE ---
+    function openSaleReceipt(saleId) {
+      const s = state.sales.find(x => x.id === saleId);
+      if (!s) return;
+      const c = state.company;
+
+      document.getElementById('printModalTitle').textContent = `Ticket de Venta ${s.id}`;
+      document.getElementById('printArea').innerHTML = `
+        <div class="text-center border-b border-dashed border-stone-400 pb-3 space-y-1">
+          <h2 class="text-base font-black uppercase">${c.name}</h2>
+          <p class="text-[11px]">${c.address}</p>
+          <p class="text-[11px]">RTN: ${c.rtn} • Tel: ${c.phone}</p>
+        </div>
+
+        <div class="border-b border-dashed border-stone-400 pb-3 space-y-1 text-[11px]">
+          <div class="flex justify-between"><span>FACTURA N°:</span><strong>${s.id}</strong></div>
+          <div class="flex justify-between"><span>FECHA / HORA:</span><span>${s.date} ${s.time}</span></div>
+          <div class="flex justify-between"><span>CLIENTE:</span><strong>${s.clientName}</strong></div>
+          <div class="flex justify-between"><span>IDENTIDAD / RTN:</span><strong>${s.clientDni || '0000-0000-00000'}</strong></div>
+          <div class="flex justify-between"><span>MÉTODO PAGO:</span><span>${s.paymentMethod}</span></div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex justify-between font-bold border-b border-stone-300 pb-1 text-[11px]">
+            <span>CANT / DESCRIPCIÓN</span>
+            <span>TOTAL</span>
+          </div>
+          ${s.items.map(i => `
+            <div class="flex justify-between gap-2 text-[11px]">
+              <span class="flex-1">${i.qty} x ${i.name}</span>
+              <span class="font-bold">${fmtMoney(i.qty * i.price)}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="border-t border-dashed border-stone-400 pt-3 space-y-1 text-xs">
+          <div class="flex justify-between"><span>SUBTOTAL:</span><span>${fmtMoney(s.subtotal)}</span></div>
+          <div class="flex justify-between"><span>ISV:</span><span>${fmtMoney(s.tax)}</span></div>
+          <div class="flex justify-between text-sm font-black pt-1 border-t border-stone-300">
+            <span>TOTAL PAGADO:</span>
+            <span>${fmtMoney(s.total)}</span>
+          </div>
+        </div>
+
+        <div class="text-center pt-3 border-t border-dashed border-stone-400 text-[11px] text-stone-600">
+          <p>${c.footer}</p>
+        </div>
+      `;
+      openModal('printModal');
+    }
+
+    // --- 3. INVENTARIO Y ROTACIÓN ---
+    function renderInventory() {
+      const q = (document.getElementById('invSearch').value || '').toLowerCase();
+      const cat = document.getElementById('invCatFilter').value;
+      const status = document.getElementById('invStatusFilter').value;
+
+      const filtered = state.products.filter(p => {
+        const matchText = p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || (p.batch && p.batch.toLowerCase().includes(q));
+        const matchCat = cat === 'ALL' || p.category === cat;
+        const dExp = daysToExpiry(p.expiry);
+        let matchSt = true;
+        if (status === 'LOW_STOCK') matchSt = p.stock <= p.minStock;
+        if (status === 'EXPIRING') matchSt = dExp <= 60;
+        if (status === 'HIGH_ROT') matchSt = p.soldCount >= 60;
+        if (status === 'LOW_ROT') matchSt = p.soldCount < 20;
+        return matchText && matchCat && matchSt;
+      });
+
+      document.getElementById('inventoryTableBody').innerHTML = filtered.map(p => {
+        const low = p.stock <= p.minStock;
+        const dExp = daysToExpiry(p.expiry);
+        const rotLabel = p.soldCount >= 60 ? ['Alta Rotación', 'bg-emerald-100 text-emerald-900'] : p.soldCount >= 20 ? ['Media', 'bg-stone-200 text-stone-800'] : ['Baja Rotación', 'bg-amber-100 text-amber-900'];
+
+        return `
+          <tr class="hover:bg-stone-50">
+            <td class="py-3 px-4">
+              <span class="px-2 py-0.5 rounded bg-stone-100 font-mono text-[11px] font-bold text-stone-700">${p.sku}</span>
+              <p class="font-bold text-stone-800 mt-1">${p.name}</p>
+            </td>
+            <td class="py-3 px-4 text-xs font-medium text-stone-600">${p.category}</td>
+            <td class="py-3 px-4 text-right">
+              <span class="font-extrabold ${low ? 'text-rose-700' : 'text-stone-800'}">${p.stock}</span>
+              <span class="text-xs text-stone-500">${p.unit}</span>
+              ${low ? `<span class="block text-[10px] font-bold text-rose-600">Mín: ${p.minStock}</span>` : ''}
+            </td>
+            <td class="py-3 px-4 text-right">
+              <p class="font-bold text-emerald-800">${fmtMoney(p.price)}</p>
+              <p class="text-[11px] text-stone-400">Costo: ${fmtMoney(p.cost)}</p>
+            </td>
+            <td class="py-3 px-4 text-xs">
+              <p class="font-semibold text-stone-700">${p.batch || 'N/A'}</p>
+              <p class="${dExp <= 60 ? 'text-amber-700 font-bold' : 'text-stone-400'}">${p.expiry || 'No vence'}</p>
+            </td>
+            <td class="py-3 px-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${rotLabel[1]}">${rotLabel[0]}</span>
+              <span class="block text-[10px] text-stone-400 mt-0.5">${p.soldCount} vendidos</span>
+            </td>
+            <td class="py-3 px-4 text-center">
+              <button onclick="editProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-emerald-100 text-stone-700 hover:text-emerald-900 text-xs font-bold mr-1">Editar</button>
+              <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Borrar</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openProductModal() {
+      document.getElementById('prodId').value = '';
+      document.getElementById('prodSku').value = '';
+      document.getElementById('prodName').value = '';
+      document.getElementById('prodStock').value = '';
+      document.getElementById('prodMinStock').value = '10';
+      document.getElementById('prodCost').value = '';
+      document.getElementById('prodPrice').value = '';
+      document.getElementById('prodBatch').value = '';
+      document.getElementById('prodExpiry').value = '';
+      openModal('productModal');
+    }
+
+    function editProduct(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('prodId').value = p.id;
+      document.getElementById('prodSku').value = p.sku;
+      document.getElementById('prodCategory').value = p.category;
+      document.getElementById('prodName').value = p.name;
+      document.getElementById('prodStock').value = p.stock;
+      document.getElementById('prodMinStock').value = p.minStock;
+      document.getElementById('prodUnit').value = p.unit;
+      document.getElementById('prodCost').value = p.cost;
+      document.getElementById('prodPrice').value = p.price;
+      document.getElementById('prodBatch').value = p.batch || '';
+      document.getElementById('prodExpiry').value = p.expiry || '';
+      openModal('productModal');
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById('prodId').value;
+      const obj = {
+        id: id || 'p' + Date.now(),
+        sku: document.getElementById('prodSku').value.trim().toUpperCase(),
+        category: document.getElementById('prodCategory').value,
+        name: document.getElementById('prodName').value.trim(),
+        stock: Number(document.getElementById('prodStock').value),
+        minStock: Number(document.getElementById('prodMinStock').value),
+        unit: document.getElementById('prodUnit').value,
+        cost: Number(document.getElementById('prodCost').value),
+        price: Number(document.getElementById('prodPrice').value),
+        batch: document.getElementById('prodBatch').value.trim(),
+        expiry: document.getElementById('prodExpiry').value,
+        soldCount: id ? (state.products.find(x => x.id === id)?.soldCount || 0) : 0
+      };
+      if (id) {
+        const idx = state.products.findIndex(x => x.id === id);
+        state.products[idx] = obj;
+      } else {
+        state.products.unshift(obj);
+      }
+      saveState();
+      closeModal('productModal');
+      renderInventory();
+      showToast('Producto guardado correctamente');
+    }
+
+    function deleteProduct(id) {
+      showConfirm('¿Eliminar producto?', 'Se quitará del inventario de Agrocomercial del Valle.', () => {
+        state.products = state.products.filter(p => p.id !== id);
+        saveState();
+        renderInventory();
+        showToast('Producto eliminado', 'warning');
+      });
+    }
+
+    function openRestockModal() {
+      document.getElementById('restockProdSelect').innerHTML = state.products.map(p => `<option value="${p.id}">[${p.sku}] ${p.name} (${p.stock} ${p.unit})</option>`).join('');
+      document.getElementById('restockQty').value = '';
+      document.getElementById('restockCost').value = '';
+      openModal('restockModal');
+    }
+
+    function processRestock(e) {
+      e.preventDefault();
+      const id = document.getElementById('restockProdSelect').value;
+      const qty = Number(document.getElementById('restockQty').value);
+      const cost = document.getElementById('restockCost').value;
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      p.stock += qty;
+      if (cost) p.cost = Number(cost);
+      state.purchases.push({ date: todayISO(), total: qty * p.cost });
+      saveState();
+      closeModal('restockModal');
+      renderInventory();
+      showToast(`Ingreso registrado: +${qty} ${p.unit}`);
+    }
+
+    // --- 4. CUADRE DIARIO DE CAJA DETALLADO E IMPRIMIBLE ---
+    function getCajaMetrics() {
+      const today = todayISO();
+      const todaySales = state.sales.filter(s => s.date === today);
+      const cashSalesList = todaySales.filter(s => s.paymentMethod === 'Efectivo');
+      const transfSalesList = todaySales.filter(s => s.paymentMethod === 'Transferencia');
+      const creditSalesList = todaySales.filter(s => s.paymentMethod === 'Crédito');
+
+      const cashSalesTotal = cashSalesList.reduce((s, x) => s + x.total, 0);
+      const transferTotal = transfSalesList.reduce((s, x) => s + x.total, 0);
+      const creditTotal = creditSalesList.reduce((s, x) => s + x.total, 0);
+
+      const abonosList = state.cashRegister.abonosList || [];
+      const abonosTotal = abonosList.filter(a => a.method === 'Efectivo').reduce((s, a) => s + a.amount, 0);
+      const expensesList = state.cashRegister.expenses || [];
+      const expensesTotal = expensesList.reduce((s, e) => s + e.amount, 0);
+
+      const expected = state.cashRegister.initialAmount + cashSalesTotal + abonosTotal - expensesTotal;
+
+      return {
+        cashSalesList,
+        transfSalesList,
+        creditSalesList,
+        cashSalesTotal,
+        transferTotal,
+        creditTotal,
+        abonosList,
+        abonosTotal,
+        expensesList,
+        expensesTotal,
+        expected
+      };
+    }
+
+    function updateSidebarCajaBadge() {
+      const cr = state.cashRegister;
+      const m = getCajaMetrics();
+      const sbBadge = document.getElementById('sidebarCajaBadge');
+      const sbMonto = document.getElementById('sidebarCajaMonto');
+      const hdBadge = document.getElementById('headerCajaBadge');
+      const dot = document.getElementById('navCajaDot');
+
+      if (cr.isOpen) {
+        sbBadge.textContent = 'Abierta';
+        sbBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300';
+        sbMonto.textContent = fmtMoney(m.expected);
+        hdBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span><span>Caja Abierta</span>`;
+        hdBadge.className = 'px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-300 text-xs font-bold flex items-center gap-1.5';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0';
+      } else {
+        sbBadge.textContent = 'Cerrada';
+        sbBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300';
+        sbMonto.textContent = 'L. 0.00';
+        hdBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-600"></span><span>Caja Cerrada</span>`;
+        hdBadge.className = 'px-3 py-1.5 rounded-xl bg-rose-50 text-rose-900 border border-rose-300 text-xs font-bold flex items-center gap-1.5';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 flex-shrink-0';
+      }
+    }
+
+    function renderCaja() {
+      const cr = state.cashRegister;
+      const m = getCajaMetrics();
+
+      if (cr.isOpen) {
+        document.getElementById('cajaBannerTitle').textContent = `Turno de Caja Activo — ${state.company.name}`;
+        document.getElementById('cajaBannerBadge').textContent = 'ABIERTA';
+        document.getElementById('cajaBannerBadge').className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900';
+        document.getElementById('cajaBannerSub').textContent = `Apertura: ${cr.openedAt} • Fondo base: ${fmtMoney(cr.initialAmount)}`;
+        document.getElementById('btnAddExpense').classList.remove('hidden');
+        document.getElementById('btnCloseCaja').classList.remove('hidden');
+        document.getElementById('btnOpenCaja').classList.add('hidden');
+      } else {
+        document.getElementById('cajaBannerTitle').textContent = `Caja Cerrada — ${state.company.name}`;
+        document.getElementById('cajaBannerBadge').textContent = 'CERRADA';
+        document.getElementById('cajaBannerBadge').className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-900';
+        document.getElementById('cajaBannerSub').textContent = 'Abra un nuevo turno para operar en facturación';
+        document.getElementById('btnAddExpense').classList.add('hidden');
+        document.getElementById('btnCloseCaja').classList.add('hidden');
+        document.getElementById('btnOpenCaja').classList.remove('hidden');
+      }
+
+      document.getElementById('cajaInicialVal').textContent = fmtMoney(cr.initialAmount);
+      document.getElementById('cajaVentasEfecVal').textContent = '+ ' + fmtMoney(m.cashSalesTotal);
+      document.getElementById('cajaAbonosVal').textContent = '+ ' + fmtMoney(m.abonosTotal);
+      document.getElementById('cajaGastosVal').textContent = '- ' + fmtMoney(m.expensesTotal);
+      document.getElementById('cajaEsperadoVal').textContent = fmtMoney(m.expected);
+      document.getElementById('cajaTransfInfo').textContent = fmtMoney(m.transferTotal);
+      document.getElementById('cajaCreditoInfo').textContent = fmtMoney(m.creditTotal);
+
+      calcCajaDiff();
+
+      const expEl = document.getElementById('cajaExpensesList');
+      expEl.innerHTML = m.expensesList.length === 0
+        ? `<p class="p-4 text-center text-xs text-stone-400">No hay gastos registrados en este turno.</p>`
+        : m.expensesList.map(e => `
+          <div class="p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-stone-800">${e.concept}</p>
+              <p class="text-[11px] text-stone-500">${e.time} • ${e.category}</p>
+            </div>
+            <span class="text-xs font-extrabold text-rose-700">- ${fmtMoney(e.amount)}</span>
+          </div>
+        `).join('');
+
+      document.getElementById('cajaHistoryBody').innerHTML = cr.history.map(h => `
+        <tr class="hover:bg-stone-50">
+          <td class="py-2.5 px-3 font-bold text-stone-700">${h.date}</td>
+          <td class="py-2.5 px-3 text-right">${fmtMoney(h.expected)}</td>
+          <td class="py-2.5 px-3 text-right font-bold">${fmtMoney(h.counted)}</td>
+          <td class="py-2.5 px-3 text-right font-extrabold ${h.diff < 0 ? 'text-rose-700' : h.diff > 0 ? 'text-emerald-700' : 'text-stone-700'}">
+            ${h.diff > 0 ? '+' : ''}${fmtMoney(h.diff)}
+          </td>
+          <td class="py-2.5 px-3 text-center">
+            <button onclick="openCajaCloseReport('${h.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold">
+              Ver / Imprimir
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function calcCajaDiff() {
+      const m = getCajaMetrics();
+      const val = document.getElementById('cajaCountedInput').value;
+      const box = document.getElementById('cajaDiffBox');
+      const txt = document.getElementById('cajaDiffText');
+      if (val === '') {
+        txt.textContent = 'L. 0.00';
+        box.className = 'p-3.5 rounded-xl bg-stone-100 flex items-center justify-between';
+        txt.className = 'text-base font-black text-stone-800';
+        return;
+      }
+      const diff = Number(val) - m.expected;
+      txt.textContent = (diff > 0 ? '+' : '') + fmtMoney(diff);
+      if (Math.abs(diff) < 0.01) {
+        box.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 flex items-center justify-between';
+        txt.className = 'text-base font-black text-emerald-800';
+      } else if (diff < 0) {
+        box.className = 'p-3.5 rounded-xl bg-rose-50 border border-rose-300 flex items-center justify-between';
+        txt.className = 'text-base font-black text-rose-700';
+      } else {
+        box.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between';
+        txt.className = 'text-base font-black text-amber-800';
+      }
+    }
+
+    function openExpenseModal() {
+      document.getElementById('expConcept').value = '';
+      document.getElementById('expAmount').value = '';
+      openModal('expenseModal');
+    }
+
+    function saveExpense(e) {
+      e.preventDefault();
+      state.cashRegister.expenses.unshift({
+        id: 'e' + Date.now(),
+        time: new Date().toTimeString().slice(0, 5),
+        concept: document.getElementById('expConcept').value.trim(),
+        category: document.getElementById('expCat').value,
+        amount: Number(document.getElementById('expAmount').value)
+      });
+      saveState();
+      closeModal('expenseModal');
+      renderCaja();
+      showToast('Egreso registrado en caja');
+    }
+
+    function closeCajaRegister() {
+      const countedStr = document.getElementById('cajaCountedInput').value;
+      if (countedStr === '') {
+        showToast('Ingrese el efectivo físico contado en gaveta', 'warning');
+        return;
+      }
+      const m = getCajaMetrics();
+      const counted = Number(countedStr);
+      const diff = counted - m.expected;
+      const notes = document.getElementById('cajaNotesInput').value.trim();
+
+      showConfirm('¿Confirmar Cierre Diario de Caja?', `Esperado: ${fmtMoney(m.expected)} | Contado: ${fmtMoney(counted)} | Diferencia: ${fmtMoney(diff)}`, () => {
+        const record = {
+          id: 'CIE-' + (101 + state.cashRegister.history.length),
+          date: todayISO(),
+          closedAt: todayISO() + ' ' + new Date().toTimeString().slice(0, 5),
+          initial: state.cashRegister.initialAmount,
+          cashSalesTotal: m.cashSalesTotal,
+          abonosTotal: m.abonosTotal,
+          expensesTotal: m.expensesTotal,
+          transferTotal: m.transferTotal,
+          creditTotal: m.creditTotal,
+          expected: m.expected,
+          counted,
+          diff,
+          notes: notes || (Math.abs(diff) < 0.01 ? 'Cuadre exacto sin novedad' : 'Cierre con diferencia'),
+          cashSalesDetail: m.cashSalesList.map(s => ({ id: s.id, time: s.time, clientName: s.clientName, total: s.total })),
+          abonosDetail: m.abonosList.filter(a => a.method === 'Efectivo'),
+          expensesDetail: [...m.expensesList]
+        };
+
+        state.cashRegister.history.unshift(record);
+        state.cashRegister.isOpen = false;
+        state.cashRegister.initialAmount = 0;
+        state.cashRegister.abonosList = [];
+        state.cashRegister.expenses = [];
+        document.getElementById('cajaCountedInput').value = '';
+        document.getElementById('cajaNotesInput').value = '';
+
+        saveState();
+        renderCaja();
+        showToast('Cierre de caja guardado');
+        openCajaCloseReport(record.id);
+      });
+    }
+
+    function openCajaCloseReport(closeId) {
+      const h = state.cashRegister.history.find(x => x.id === closeId);
+      if (!h) return;
+      const c = state.company;
+      const statusLabel = Math.abs(h.diff) < 0.01 ? 'CUADRADO EXACTO' : h.diff > 0 ? 'SOBRANTE EN CAJA' : 'FALTANTE EN CAJA';
+
+      document.getElementById('printModalTitle').textContent = `Cierre Detallado de Caja — ${h.id}`;
+      document.getElementById('printArea').innerHTML = `
+        <div class="text-center border-b border-dashed border-stone-400 pb-3 space-y-1">
+          <h2 class="text-base font-black uppercase">${c.name}</h2>
+          <p class="text-[11px]">${c.address}</p>
+          <p class="text-[11px]">RTN: ${c.rtn} • Tel: ${c.phone}</p>
+          <p class="text-xs font-extrabold pt-1">COMPROBANTE DE CIERRE DIARIO DE CAJA (${h.id})</p>
+        </div>
+
+        <div class="border-b border-dashed border-stone-400 pb-2.5 text-[11px] space-y-1">
+          <div class="flex justify-between"><span>FECHA CIERRE:</span><strong>${h.closedAt}</strong></div>
+          <div class="flex justify-between"><span>ESTADO ARQUEO:</span><strong>${statusLabel}</strong></div>
+        </div>
+
+        <!-- Resumen Numérico -->
+        <div class="border-b border-dashed border-stone-400 pb-3 space-y-1 text-xs">
+          <p class="font-extrabold underline mb-1">1. RESUMEN DE ARQUEO EN GAVETA</p>
+          <div class="flex justify-between"><span>(+) Fondo Inicial de Apertura:</span><span>${fmtMoney(h.initial)}</span></div>
+          <div class="flex justify-between"><span>(+) Ventas Cobradas en Efectivo:</span><span>${fmtMoney(h.cashSalesTotal)}</span></div>
+          <div class="flex justify-between"><span>(+) Abonos de Clientes (Efectivo):</span><span>${fmtMoney(h.abonosTotal)}</span></div>
+          <div class="flex justify-between"><span>(-) Egresos / Gastos Operativos:</span><span>- ${fmtMoney(h.expensesTotal)}</span></div>
+          <div class="flex justify-between font-bold pt-1 border-t border-stone-300"><span>TOTAL ESPERADO EN CAJA:</span><span>${fmtMoney(h.expected)}</span></div>
+          <div class="flex justify-between font-bold"><span>EFECTIVO FÍSICO CONTADO:</span><span>${fmtMoney(h.counted)}</span></div>
+          <div class="flex justify-between font-black text-sm pt-1 border-t border-stone-400">
+            <span>DIFERENCIA:</span>
+            <span>${h.diff > 0 ? '+' : ''}${fmtMoney(h.diff)}</span>
+          </div>
+        </div>
+
+        <!-- Detalle Individual de Facturas en Efectivo -->
+        <div class="border-b border-dashed border-stone-400 pb-3 space-y-1 text-[11px]">
+          <p class="font-extrabold underline mb-1">2. DETALLE DE VENTAS EN EFECTIVO (${(h.cashSalesDetail || []).length})</p>
+          ${(h.cashSalesDetail || []).length === 0 ? '<p class="text-stone-500">Sin ventas en efectivo.</p>' : h.cashSalesDetail.map(s => `
+            <div class="flex justify-between">
+              <span>${s.id} (${s.time}) - ${s.clientName}</span>
+              <strong>${fmtMoney(s.total)}</strong>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Detalle Abonos y Egresos -->
+        <div class="border-b border-dashed border-stone-400 pb-3 space-y-2 text-[11px]">
+          <div>
+            <p class="font-extrabold underline mb-1">3. ABONOS RECIBIDOS EN EFECTIVO (${(h.abonosDetail || []).length})</p>
+            ${(h.abonosDetail || []).length === 0 ? '<p class="text-stone-500">Sin abonos en efectivo.</p>' : h.abonosDetail.map(a => `
+              <div class="flex justify-between">
+                <span>(${a.time}) ${a.clientName}</span>
+                <strong>${fmtMoney(a.amount)}</strong>
+              </div>
+            `).join('')}
+          </div>
+          <div>
+            <p class="font-extrabold underline mb-1">4. DETALLE DE GASTOS / EGRESOS (${(h.expensesDetail || []).length})</p>
+            ${(h.expensesDetail || []).length === 0 ? '<p class="text-stone-500">Sin egresos registrados.</p>' : h.expensesDetail.map(e => `
+              <div class="flex justify-between">
+                <span>(${e.time}) ${e.concept} [${e.category}]</span>
+                <strong>- ${fmtMoney(e.amount)}</strong>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Ventas No Efectivo Informativas -->
+        <div class="border-b border-dashed border-stone-400 pb-3 space-y-1 text-[11px]">
+          <p class="font-extrabold underline mb-1">5. OTROS MÉTODOS DE PAGO (INFORMATIVO)</p>
+          <div class="flex justify-between"><span>Ventas por Transferencia Bancaria:</span><strong>${fmtMoney(h.transferTotal)}</strong></div>
+          <div class="flex justify-between"><span>Ventas Otorgadas al Crédito (CxC):</span><strong>${fmtMoney(h.creditTotal)}</strong></div>
+        </div>
+
+        <div class="text-[11px] space-y-4">
+          <p><strong>OBSERVACIONES:</strong> ${h.notes}</p>
+          <div class="grid grid-cols-2 gap-6 pt-6 text-center">
+            <div class="border-t border-stone-500 pt-1">Firma Cajero Responsable</div>
+            <div class="border-t border-stone-500 pt-1">Firma Administración / Gerencia</div>
+          </div>
+        </div>
+      `;
+      openModal('printModal');
+    }
+
+    function openOpenCajaModal() {
+      openModal('openCajaModal');
+    }
+
+    function processOpenCaja(e) {
+      e.preventDefault();
+      state.cashRegister.isOpen = true;
+      state.cashRegister.openedAt = todayISO() + ' ' + new Date().toTimeString().slice(0, 5);
+      state.cashRegister.initialAmount = Number(document.getElementById('openCajaAmount').value);
+      state.cashRegister.abonosList = [];
+      state.cashRegister.expenses = [];
+      saveState();
+      closeModal('openCajaModal');
+      renderCaja();
+      showToast('Nuevo turno de caja abierto');
+    }
+
+    // --- 5. CATÁLOGO WEB (WHATSAPP) ---
+    function renderWebCatalog() {
+      const q = (document.getElementById('webSearchInput').value || '').toLowerCase();
+      const cat = document.getElementById('webCatSelect').value;
+
+      const list = state.products.filter(p => {
+        const mText = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        const mCat = cat === 'ALL' || p.category === cat;
+        return mText && mCat;
+      });
+
+      document.getElementById('webCatalogGrid').innerHTML = list.map(p => {
+        const avail = p.stock > 0;
+        const inCart = webOrderCart.find(x => x.id === p.id);
+        return `
+          <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-xs flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-900 text-[11px] font-bold">${p.category}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${avail ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
+                  ${avail ? `Disponible (${p.stock})` : 'Agotado'}
+                </span>
+              </div>
+              <h4 class="font-bold text-sm text-stone-800">${p.name}</h4>
+              <p class="text-xs text-stone-500 mt-1">Presentación: ${p.unit} • SKU: ${p.sku}</p>
+            </div>
+            <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+              <span class="text-lg font-black text-emerald-800">${fmtMoney(p.price)}</span>
+              <button ${!avail ? 'disabled' : ''} onclick="addWebItem('${p.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold ${!avail ? 'bg-stone-200 text-stone-400' : inCart ? 'bg-amber-600 text-white' : 'bg-emerald-800 hover:bg-emerald-900 text-white'}">
+                ${inCart ? `En Lista (${inCart.qty})` : '+ Pedir'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const bar = document.getElementById('webOrderBar');
+      if (webOrderCart.length === 0) {
+        bar.classList.add('hidden');
+      } else {
+        bar.classList.remove('hidden');
+        const qty = webOrderCart.reduce((s, i) => s + i.qty, 0);
+        const tot = webOrderCart.reduce((s, i) => s + (i.price * i.qty), 0);
+        document.getElementById('webOrderBadge').textContent = qty;
+        document.getElementById('webOrderTotalText').textContent = `${webOrderCart.length} productos • Total estimado: ${fmtMoney(tot)}`;
+      }
+    }
+
+    function addWebItem(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const ex = webOrderCart.find(x => x.id === id);
+      if (ex) { if (ex.qty < p.stock) ex.qty++; }
+      else webOrderCart.push({ id: p.id, name: p.name, price: p.price, unit: p.unit, qty: 1 });
+      renderWebCatalog();
+    }
+
+    function clearWebOrder() {
+      webOrderCart = [];
+      renderWebCatalog();
+    }
+
+    function sendWhatsAppOrder() {
+      if (webOrderCart.length === 0) return;
+      const phone = (state.company.phone || '50498451230').replace(/\D/g, '');
+      let text = `Hola *${state.company.name}*, deseo cotizar/pedir desde Agrovalle Online:%0A%0A`;
+      let total = 0;
+      webOrderCart.forEach(i => {
+        const sub = i.price * i.qty;
+        total += sub;
+        text += `• ${i.qty}x ${i.name} (${i.unit}) = ${fmtMoney(sub)}%0A`;
+      });
+      text += `%0A*Total Estimado: ${fmtMoney(total)}*`;
+      window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+    }
+
+    // --- 6. CLIENTES Y CRÉDITOS ---
+    function renderClients() {
+      const q = (document.getElementById('clientSearchInput').value || '').toLowerCase().replace(/-/g, '');
+      const list = state.clients.filter(c =>
+        (c.dni || '').toLowerCase().replace(/-/g, '').includes(q) ||
+        c.name.toLowerCase().includes(q) ||
+        (c.farm && c.farm.toLowerCase().includes(q))
+      );
+
+      document.getElementById('clientsGrid').innerHTML = list.map(c => {
+        const hasDebt = c.debt > 0;
+        const pct = c.creditLimit > 0 ? Math.min(100, Math.round((c.debt / c.creditLimit) * 100)) : 0;
+        return `
+          <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-xs flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="px-2 py-0.5 rounded bg-stone-100 font-mono text-[11px] font-bold text-stone-700">${c.dni || '0000-0000-00000'}</span>
+                  <h4 class="font-bold text-base text-stone-800 mt-1">${c.name}</h4>
+                  <p class="text-xs text-stone-500">${c.farm} • Tel: ${c.phone}</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${hasDebt ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'}">
+                  ${hasDebt ? 'Con Saldo' : 'Al Día'}
+                </span>
+              </div>
+
+              ${c.id !== 'c0' ? `
+                <div class="mt-4 p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5 text-xs">
+                  <div class="flex justify-between">
+                    <span class="text-stone-600">Saldo Pendiente:</span>
+                    <strong class="${hasDebt ? 'text-rose-700' : 'text-stone-800'}">${fmtMoney(c.debt)}</strong>
+                  </div>
+                  <div class="w-full bg-stone-200 h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-emerald-800 h-full" style="width:${pct}%"></div>
+                  </div>
+                  <div class="flex justify-between text-[11px] text-stone-500">
+                    <span>Uso: ${pct}%</span>
+                    <span>Límite: ${fmtMoney(c.creditLimit)}</span>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="flex gap-2">
+              ${c.id !== 'c0' ? `<button onclick="editClient('${c.id}')" class="flex-1 py-2 px-3 rounded-xl border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-50">Editar</button>` : ''}
+              ${hasDebt ? `<button onclick="openAbonoModal('${c.id}')" class="flex-1 py-2 px-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">Registrar Abono</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openClientModal() {
+      document.getElementById('cliId').value = '';
+      document.getElementById('cliDni').value = '';
+      document.getElementById('cliName').value = '';
+      document.getElementById('cliFarm').value = '';
+      document.getElementById('cliPhone').value = '';
+      document.getElementById('cliLimit').value = '15000';
+      openModal('clientModal');
+    }
+
+    function editClient(id) {
+      const c = state.clients.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('cliId').value = c.id;
+      document.getElementById('cliDni').value = c.dni;
+      document.getElementById('cliName').value = c.name;
+      document.getElementById('cliFarm').value = c.farm;
+      document.getElementById('cliPhone').value = c.phone;
+      document.getElementById('cliLimit').value = c.creditLimit;
+      openModal('clientModal');
+    }
+
+    function saveClient(e) {
+      e.preventDefault();
+      const id = document.getElementById('cliId').value;
+      const data = {
+        id: id || 'c' + Date.now(),
+        dni: document.getElementById('cliDni').value.trim(),
+        name: document.getElementById('cliName').value.trim(),
+        farm: document.getElementById('cliFarm').value.trim() || 'Productor Independiente',
+        phone: document.getElementById('cliPhone').value.trim(),
+        creditLimit: Number(document.getElementById('cliLimit').value),
+        debt: id ? (state.clients.find(x => x.id === id)?.debt || 0) : 0,
+        totalPurchased: id ? (state.clients.find(x => x.id === id)?.totalPurchased || 0) : 0
+      };
+      if (id) {
+        const idx = state.clients.findIndex(x => x.id === id);
+        state.clients[idx] = data;
+      } else {
+        state.clients.push(data);
+      }
+      saveState();
+      closeModal('clientModal');
+      renderClients();
+      if (!document.getElementById('view-pos').classList.contains('hidden')) {
+        filterPOSClients();
+        document.getElementById('posClientSelect').value = data.id;
+        updateSelectedClientInfo();
+      }
+      showToast('Cliente guardado correctamente');
+    }
+
+    function openAbonoModal(clientId) {
+      const c = state.clients.find(x => x.id === clientId);
+      if (!c) return;
+      document.getElementById('abonoClientId').value = c.id;
+      document.getElementById('abonoClientInfo').textContent = `${c.name} (${c.dni})`;
+      document.getElementById('abonoDebtInfo').textContent = `Saldo pendiente: ${fmtMoney(c.debt)}`;
+      document.getElementById('abonoAmount').value = c.debt;
+      document.getElementById('abonoAmount').max = c.debt;
+      openModal('abonoModal');
+    }
+
+    function processAbono(e) {
+      e.preventDefault();
+      const id = document.getElementById('abonoClientId').value;
+      const amount = Number(document.getElementById('abonoAmount').value);
+      const method = document.getElementById('abonoMethod').value;
+      const c = state.clients.find(x => x.id === id);
+      if (!c || amount > c.debt) return;
+
+      c.debt -= amount;
+      if (state.cashRegister.isOpen) {
+        state.cashRegister.abonosList.push({
+          id: 'ab' + Date.now(),
+          time: new Date().toTimeString().slice(0, 5),
+          clientName: c.name,
+          method,
+          amount
+        });
+      }
+      saveState();
+      closeModal('abonoModal');
+      renderClients();
+      showToast(`Abono de ${fmtMoney(amount)} registrado`);
+    }
+
+    // --- 7. REPORTES ---
+    function renderReports() {
+      const f = document.getElementById('repFromDate');
+      const t = document.getElementById('repToDate');
+      if (!f.value) f.value = addDaysISO(-30);
+      if (!t.value) t.value = todayISO();
+
+      const sales = state.sales.filter(s => s.date >= f.value && s.date <= t.value);
+      const rev = sales.reduce((s, x) => s + x.total, 0);
+      const prof = sales.reduce((s, x) => s + (x.profit || 0), 0);
+      const cost = rev - prof;
+      const margin = rev > 0 ? ((prof / rev) * 100).toFixed(1) : 0;
+
+      document.getElementById('repRevenueVal').textContent = fmtMoney(rev);
+      document.getElementById('repCostVal').textContent = fmtMoney(cost);
+      document.getElementById('repProfitVal').textContent = fmtMoney(prof);
+      document.getElementById('repMarginText').textContent = `Margen bruto: ${margin}%`;
+
+      document.getElementById('repSalesBody').innerHTML = [...sales].reverse().map(s => `
+        <tr class="hover:bg-stone-50">
+          <td class="py-3 px-4 font-mono font-bold text-stone-800">${s.id}</td>
+          <td class="py-3 px-4 text-stone-500">${s.date} ${s.time}</td>
+          <td class="py-3 px-4 font-semibold text-stone-800">${s.clientName}</td>
+          <td class="py-3 px-4 font-mono text-stone-600">${s.clientDni || '0000-0000-00000'}</td>
+          <td class="py-3 px-4">${s.paymentMethod}</td>
+          <td class="py-3 px-4 text-right font-bold">${fmtMoney(s.total)}</td>
+          <td class="py-3 px-4 text-right font-bold text-emerald-800">${fmtMoney(s.profit)}</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="openSaleReceipt('${s.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-900 font-bold">Ticket</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function exportSalesCSV() {
+      const headers = ['Factura', 'Fecha', 'Hora', 'Cliente', 'Identidad_RTN', 'Metodo_Pago', 'Subtotal', 'ISV', 'Total', 'Utilidad'];
+      const rows = state.sales.map(s => [s.id, s.date, s.time, `"${s.clientName}"`, `"${s.clientDni || ''}"`, s.paymentMethod, s.subtotal, s.tax, s.total, s.profit]);
+      const csv = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = encodeURI(csv);
+      a.download = `Agrovalle_Ventas_${todayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Archivo CSV exportado');
+    }
+
+    // --- 8. CONFIGURACIÓN ---
+    function renderConfig() {
+      const c = state.company;
+      document.getElementById('cfgName').value = c.name;
+      document.getElementById('cfgRtn').value = c.rtn;
+      document.getElementById('cfgPhone').value = c.phone;
+      document.getElementById('cfgTax').value = c.taxRate;
+      document.getElementById('cfgAddress').value = c.address;
+      document.getElementById('cfgFooter').value = c.footer;
+    }
+
+    function saveCompanySettings(e) {
+      e.preventDefault();
+      state.company = {
+        name: document.getElementById('cfgName').value.trim(),
+        rtn: document.getElementById('cfgRtn').value.trim(),
+        phone: document.getElementById('cfgPhone').value.trim(),
+        taxRate: Number(document.getElementById('cfgTax').value),
+        address: document.getElementById('cfgAddress').value.trim(),
+        footer: document.getElementById('cfgFooter').value.trim()
+      };
+      saveState();
+      applyBranding();
+      showToast('Configuración guardada');
+    }
+
+    // --- MODALES & INIT ---
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function showConfirm(title, desc, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmDesc').textContent = desc;
+      document.getElementById('confirmOkBtn').onclick = () => {
+        closeModal('confirmModal');
+        onOk();
+      };
+      openModal('confirmModal');
+    }
+
+    function confirmResetDemo() {
+      showConfirm('¿Restaurar Datos Demo?', 'Se reiniciará el inventario, clientes, ventas y caja a los datos iniciales de Agrocomercial del Valle.', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = getDefaultState();
+        saveState();
+        applyBranding();
+        navigate('dashboard');
+        showToast('Datos demo restaurados');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyBranding();
+      updateSidebarCajaBadge();
+      navigate('dashboard');
+    });
+  </script>
+</body>
+</html>
